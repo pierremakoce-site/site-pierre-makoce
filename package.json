@@ -1,0 +1,11 @@
+{
+  "name": "site-pierre-makoce",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}D
