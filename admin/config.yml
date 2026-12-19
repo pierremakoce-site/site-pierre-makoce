@@ -1,0 +1,61 @@
+backend:
+  name: github
+  repo: pierremakoce-site/site-pierre-makoce
+  branch: main
+
+locale: fr
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+
+  - name: "romans"
+    label: "Mes romans"
+    folder: "contenus/romans"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Couverture", name: "cover", widget: "image", required: false}
+      - {label: "Statut", name: "status", widget: "select", options: ["Publié", "En écriture", "À paraître"]}
+      - {label: "Présentation", name: "body", widget: "markdown"}
+
+  - name: "actualites"
+    label: "Actualités littéraires"
+    folder: "contenus/actualites"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Photographie", name: "image", widget: "image", required: false}
+      - {label: "Article", name: "body", widget: "markdown"}
+
+  - name: "archives"
+    label: "Archives historiques"
+    folder: "contenus/archives"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Lieu ou période", name: "context", widget: "string", required: false}
+      - {label: "Photographie", name: "image", widget: "image", required: false}
+      - {label: "Document PDF", name: "document", widget: "file", required: false}
+      - {label: "Texte", name: "body", widget: "markdown"}
+
+  - name: "bureau"
+    label: "Le bureau de l'auteur"
+    folder: "contenus/bureau"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Texte", name: "body", widget: "markdown"}
+
+  - name: "mediatheque"
+    label: "Photographies et documents"
+    folder: "contenus/mediatheque"
+    create: true
+    slug: "{{slug}}"
