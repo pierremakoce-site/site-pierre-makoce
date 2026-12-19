@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <title>{{ title }} | Pierre Makoce</title>
+ 
+  <link rel="stylesheet" href="/style.css">
+</head>
+ 
+<body>
+ 
+  <main class="roman">
+ 
+    <h1>{{ title }}</h1>
+ 
+    {% if cover %}
+      <img
+        src="{{ cover }}"
+        alt="Couverture du roman {{ title }}"
+        class="couverture-roman">
+    {% endif %}
+ 
+    <p class="statut-roman">{{ status }}</p>
+ 
+    <section class="presentation-roman">
+      {{ content | safe }}
+    </section>
+ 
+    <p>
+      <a href="/">Retour à l'accueil</a>
+    </p>
+ 
+  </main>
+ 
+</body>
+</html>
+Ce que fait ce modèle
+{{ title }} affiche le titre.
+{{ cover }} affiche la couverture.
+{{ status }} affiche le statut du roman.
+{{ content | safe }} affiche la présentation mise en forme.
+Important : c'est un modèle de départ. Il reprend ton fichier CSS, mais pas encore l'ensemble de la structure HTML de ton site. Nous intégrerons ensuite son en-tête, sa navigation et les éléments interactifs pour conserver exactement ton design.
+
+3. Deuxième étape : relier le roman au modèle
+Dans GitHub, ouvre :
+
+contenus/romans/loup-rouge.md
+
+Tu devrais trouver un début ressemblant à ceci :
+
+
+
+---
+title: Loup Rouge
+status: À paraître
+cover: ""
+---
+Nous allons ajouter deux informations dans cette partie :
+
+
+
+layout: roman.njk
+permalink: /romans/loup-rouge/index.html
+Le début du document deviendra donc :
+
+
+
+---
+title: Loup Rouge
+status: À paraître
+cover: ""
+layout: roman.njk
+permalink: /romans/loup-rouge/index.html
+---
+Conserve intégralement la présentation du roman située après le deuxième ---.
+
+C'est ce texte qu'Eleventy affichera automatiquement.
+
+4. Troisième étape : préparer Eleventy
+À la racine de ton dépôt GitHub, crée un fichier :
+
+package.json
+
+Avec ce contenu :
+
+
+
+{
+  "name": "site-pierre-makoce",
+  "private": true,
+  "scripts": {
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
+Puis crée un deuxième fichier :
+
+eleventy.config.js
+
+
+
+export default function(eleventyConfig) {
+ 
+  eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("admin");
+  eleventyConfig.addPassthroughCopy("style.css");
+  eleventyConfig.addPassthroughCopy("script.js");
+  eleventyConfig.addPassthroughCopy("jeu-extraits.js");
+  eleventyConfig.addPassthroughCopy("newsletter-config.js");
+ 
+  eleventyConfig.addPassthroughCopy("extraits-tome-1.json");
+  eleventyConfig.addPassthroughCopy("extraits-tome-2.json");
+  eleventyConfig.addPassthroughCopy("extraits-echo-origines.json");
+ 
+  return {
+    dir: {
+      input: ".",
+      includes: "_includes",
+      output: "_site"
+    },
+    templateFormats: ["md", "njk"]
+  };
+}
