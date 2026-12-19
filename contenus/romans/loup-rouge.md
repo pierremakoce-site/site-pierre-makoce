@@ -2,6 +2,7 @@
 layout: roman.njk
 permalink: /romans/loup-rouge/index.html
 title: Loup Rouge
+cover: /assets/uploads/liam-arrière-plan-plaine-bisons-henriette-rosalie-3-sépia.jpg
 status: À paraître
 ---
 J'ai grandi bercé par les westerns. Dès mon enfance, les grands espaces de l'Ouest américain, les récits d'aventure et les peuples qui les habitaient ont nourri mon imaginaire. Derrière les histoires de conquête et les figures héroïques qui peuplaient ces films, j'étais déjà fasciné par les cultures amérindiennes, leur histoire, leurs traditions et leur rapport au monde. Enfant, j'étais même persuadé que mon père était indien.
