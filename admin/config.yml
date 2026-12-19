@@ -59,3 +59,19 @@ collections:
     folder: "contenus/mediatheque"
     create: true
     slug: "{{slug}}"
+    fields:
+      - label: "Titre"
+        name: "title"
+        widget: "string"
+      - label: "Photographie"
+        name: "image"
+        widget: "image"
+        required: false
+      - label: "Document PDF"
+        name: "document"
+        widget: "file"
+        required: false
+      - label: "Description"
+        name: "body"
+        widget: "markdown"
+        required: false
