@@ -10,9 +10,73 @@
   <meta name="description"
         content="Découvrez {{ title }}, un roman de Pierre Makoce.">
 
-  <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">
 
-  <style>
+<style>
+  /* Style de la carte */
+  .roman-map-section {
+  margin-top: 70px;
+  padding-top: 45px;
+  border-top: 1px solid #c8b99d;
+}
+
+.roman-map-section h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: normal;
+}
+
+.map-container {
+  max-width: 100%;
+  margin: 35px auto;
+}
+
+.story-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #b89a67;
+}
+
+.map-locations {
+  margin: 35px 0;
+  text-align: center;
+}
+
+.map-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.location-btn {
+  padding: 12px 20px;
+  border: 1px solid #b89a67;
+  background: transparent;
+  color: #8a672e;
+  cursor: pointer;
+}
+
+.location-btn:hover,
+.location-btn.active {
+  background: #8a672e;
+  color: white;
+}
+
+.location-btn:focus-visible {
+  outline: 3px solid #28231f;
+  outline-offset: 3px;
+}
+
+.map-info {
+  padding: 25px;
+  background: #eae2d5;
+  border-left: 3px solid #b89a67;
+  line-height: 1.7;
+}
+
     .roman-page {
       background: #f5f1ea;
       color: #28231f;
@@ -135,27 +199,69 @@
         {{ content | safe }}
       </section>
 
-<script>
-  document.querySelectorAll(".roman-map-section .map-point")
-    .forEach(function(point) {
+<section class="roman-map-section" id="carte">
 
-      point.addEventListener("click", function() {
+  <p class="eyebrow dark">
+    SUR LES TRACES DE LIAM O'CONNOR
+  </p>
 
-        document.getElementById("locationTitle").textContent =
-          point.dataset.title;
+  <h2>Les chemins de <em>Liam</em></h2>
 
-        document.getElementById("locationText").textContent =
-          point.dataset.text;
+  <p>
+    Découvrez les lieux qui jalonnent le voyage de Liam,
+    de l'Irlande aux terres d'Amérique.
+  </p>
 
-      });
+  <div class="map-container">
+    <img
+      src="/assets/carte-amerique.jpg"
+      alt="Carte historique des territoires lakotas et du parcours de Liam"
+      class="story-map">
+  </div>
 
-    });
-</script>
+  <div class="map-locations">
+
+    <h3>Explorez les étapes du voyage</h3>
+
+    <div class="map-buttons">
+
+      <button type="button" class="location-btn"
+        data-title="Irlande"
+        data-text="Terre natale de Liam O'Connor.">
+        Irlande
+      </button>
+
+      <button type="button" class="location-btn"
+        data-title="Montréal"
+        data-text="Lieu où une partie de la famille poursuit son histoire.">
+        Montréal
+      </button>
+
+      <button type="button" class="location-btn"
+        data-title="Territoires lakotas"
+        data-text="Lieu des rencontres qui vont transformer le destin de Liam.">
+        Territoires lakotas
+      </button>
+
+      <button type="button" class="location-btn"
+        data-title="Montagnes Rocheuses"
+        data-text="Frontière naturelle entre plusieurs mondes.">
+        Montagnes Rocheuses
+      </button>
+
+    </div>
+  </div>
+
+  <div class="map-info" aria-live="polite">
+    <h3 id="locationTitle">Découvrez le voyage de Liam</h3>
+    <p id="locationText">
+      Sélectionnez un lieu pour découvrir son importance dans le roman.
+    </p>
+  </div>
+
+</section>
 
       <div class="roman-links">
-        <a href="/loup-rouge.html">
-          Découvrir la carte interactive
-        </a>
 
         <a href="/#livres">
           Retour aux romans
@@ -173,6 +279,28 @@
 
     <span>© Pierre Makoce</span>
   </footer>
+
+  <script>
+  document.querySelectorAll(".location-btn").forEach(button => {
+    button.addEventListener("click", () => {
+
+      document.querySelectorAll(".location-btn").forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      document.getElementById("locationTitle").textContent =
+        button.dataset.title;
+
+      document.getElementById("locationText").textContent =
+        button.dataset.text;
+    });
+    button.setAttribute("aria-pressed", "false");
+  });
+</script>
 
 </body>
 </html>
