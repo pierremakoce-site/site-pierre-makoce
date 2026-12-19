@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avis des lecteurs | Pierre Makoce</title>
+<meta name="description" content="Les impressions des lecteurs sur les livres de Pierre Makoce.">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#f3eee6;color:#29231f;font-family:Georgia,serif}
+.reader-wrap{max-width:900px;margin:70px auto;padding:0 24px}
+.reader-card{background:#fff;padding:26px;margin:22px 0;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.reader-card h2{margin-top:0}.reader-meta{font:12px Arial,sans-serif;color:#8a7563;letter-spacing:.08em;text-transform:uppercase}
+.notice{background:#eee5d9;padding:16px;border-left:3px solid #a66b4b;font:14px/1.6 Arial,sans-serif}
+a{color:#8b563b}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a href="index.html" class="brand">Pierre <em>Makoce</em></a>
+<nav><a href="index.html">Accueil</a><a href="index.html#livres">Les livres</a><a href="eclats-vie-2.html">Défi de lecture</a></nav>
+</header>
+<main class="reader-wrap">
+<p class="eyebrow dark">LA PAROLE AUX LECTEURS</p>
+<h1>Vos avis, vos impressions</h1>
+<p>Découvrez les impressions partagées autour des romans de Pierre Makoce.</p>
+<div class="notice">Cette page est une maquette : les avis saisis pendant les défis restent enregistrés uniquement dans le navigateur qui les a déposés. Pour les publier et les modérer sur un site en ligne, un service sécurisé de collecte sera nécessaire.</div>
+<div id="reviewsList" aria-live="polite"></div>
+<p><a href="index.html">← Retour au site de Pierre Makoce</a></p>
+</main>
+<script>
+const list=document.getElementById("reviewsList");
+const reviews=JSON.parse(localStorage.getItem("pm_reader_reviews_demo")||"[]");
+const visible=reviews.filter(r=>r.approved===true);
+if(!visible.length){list.innerHTML='<article class="reader-card"><h2>Les premiers avis arriveront bientôt</h2><p>Après avoir découvert un extrait, vous pourrez partager votre ressenti. Les commentaires seront publiés après validation de l’auteur.</p></article>';}
+else visible.forEach(r=>{const card=document.createElement("article");card.className="reader-card";const title=document.createElement("p");title.className="reader-meta";title.textContent=r.book;const body=document.createElement("p");body.textContent=r.comment;card.append(title,body);list.append(card);});
+</script>
+</body>
+</html>

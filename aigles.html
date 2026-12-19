@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Sous le regard des aigles | Mission Résistance
+</title>
+
+<meta name="description"
+      content="Rejoignez le réseau de résistance et découvrez les archives secrètes du roman Sous le regard des aigles.">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="index.html" class="brand">
+        Pierre <em>Makoce</em>
+    </a>
+
+    <nav>
+
+        <a href="index.html">Accueil</a>
+
+        <a href="#mission">Mission</a>
+
+        <a href="#message">Message codé</a>
+
+        <a href="#archives">Archives</a>
+
+    </nav>
+
+</header>
+
+<section class="hero" id="accueil">
+
+    <div class="hero-copy">
+
+        <p class="eyebrow">
+            RÉSEAU DE RÉSISTANCE
+        </p>
+
+        <h1>
+            Sous le regard<br>
+            <em>des aigles</em>
+        </h1>
+
+        <p class="tagline">
+
+            France occupée.
+            Juin 1941.
+
+        </p>
+
+        <p class="intro">
+
+            Lyon, Saint-Étienne,
+            Le Puy-en-Velay.
+
+            Les réseaux s'organisent,
+            les messages circulent,
+            les risques augmentent.
+
+        </p>
+
+        <a href="#mission"
+           class="text-link">
+
+            Entrer dans la mission
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-kicker">
+        DOSSIER R-1941
+    </div>
+
+    <h2>
+
+        Entrez dans le réseau
+
+    </h2>
+
+    <p>
+
+        Un message clandestin a été intercepté.
+
+        Seuls les agents autorisés
+        peuvent consulter les archives.
+
+    </p>
+
+</section>
+
+<section class="section"
+         id="mission">
+
+    <div class="section-kicker">
+
+        MISSION 1
+
+    </div>
+
+    <h2>
+
+        Le code du résistant
+
+    </h2>
+
+    <p>
+
+        Trouvez le code à quatre chiffres.
+
+        Vous disposez de quatre essais.
+
+    </p>
+
+    <input
+        type="text"
+        maxlength="4"
+        id="codeInput"
+        placeholder="Code à 4 chiffres">
+
+    <button
+        id="checkCodeBtn">
+
+        Vérifier
+
+    </button>
+
+    <div id="gameResult"
+         style="margin-top:20px;">
+    </div>
+
+</section>
+
+<section class="section"
+         id="message">
+
+    <div class="section-kicker">
+
+        MESSAGE INTERCEPTÉ
+
+    </div>
+
+    <h2>
+
+        Décryptage
+
+    </h2>
+
+    <blockquote>
+
+        MF TQFDUBDMF BVSB MJFV DF TPJS
+
+    </blockquote>
+
+    <p>
+
+        Indice :
+
+        Chaque lettre a été décalée
+        d'un rang dans l'alphabet.
+
+    </p>
+
+    <p>
+
+        Une fois le message compris,
+        vous recevrez un document inédit.
+
+    </p>
+
+</section>
+
+<section class="section"
+         id="hiddenArchive"
+         style="display:none;">
+
+    <div class="section-kicker">
+
+        ARCHIVE DÉCLASSIFIÉE
+
+    </div>
+
+    <h2>
+
+        Rapport de liaison
+
+    </h2>
+
+    <div class="prose">
+
+        <p>
+
+            Pierre arriva à Lyon avant l'aube.
+
+            Les rues étaient encore silencieuses.
+
+        </p>
+
+        <p>
+
+            Dans la poche intérieure de son manteau,
+            il transportait plusieurs tracts
+            destinés aux groupes clandestins.
+
+        </p>
+
+        <p>
+
+            Chaque contrôle allemand
+            pouvait mettre fin à la mission.
+
+        </p>
+
+        <p>
+
+            Pourtant il continua d'avancer.
+
+            Il savait ce qui était en jeu.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-kicker">
+
+        CARTE DES MISSIONS
+
+    </div>
+
+    <h2>
+
+        Les itinéraires du réseau
+
+    </h2>
+
+    <div class="archive-grid">
+
+        <div class="archive-card">
+
+            <h3>Lyon</h3>
+
+            <p>
+                Centre de diffusion
+                des documents clandestins.
+            </p>
+
+        </div>
+
+        <div class="archive-card">
+
+            <h3>Saint-Étienne</h3>
+
+            <p>
+                Relais entre plusieurs groupes
+                de résistance.
+            </p>
+
+        </div>
+
+        <div class="archive-card">
+
+            <h3>Le Puy-en-Velay</h3>
+
+            <p>
+                Point stratégique
+                pour les liaisons régionales.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-kicker">
+
+        AVIS DU LECTEUR
+
+    </div>
+
+    <h2>
+
+        Votre analyse
+
+    </h2>
+
+    <p>
+
+        Qu'auriez-vous fait
+        à la place du personnage ?
+
+    </p>
+
+    <form id="readerCommentForm">
+
+        <textarea
+            id="readerComment"
+            rows="8"
+            placeholder="Votre analyse..."></textarea>
+
+        <button type="submit">
+
+            Envoyer
+
+        </button>
+
+    </form>
+
+</section>
+
+<section class="section">
+
+    <div class="section-kicker">
+
+        RECHERCHE HISTORIQUE
+
+    </div>
+
+    <h2>
+
+        Les coulisses du roman
+
+    </h2>
+
+    <ul>
+
+        <li>
+            Archives départementales.
+        </li>
+
+        <li>
+            Témoignages de résistants.
+        </li>
+
+        <li>
+            Presse clandestine.
+        </li>
+
+        <li>
+            Chronologies historiques.
+        </li>
+
+        <li>
+            Documents de la période 1940-1944.
+        </li>
+
+    </ul>
+
+</section>
+
+<section class="section">
+
+    <div class="section-kicker">
+
+        GRADE FINAL
+
+    </div>
+
+    <h2>
+
+        Gardien des Archives
+
+    </h2>
+
+    <p>
+
+        Vous avez parcouru l'ensemble
+        des univers littéraires.
+
+    </p>
+
+    <p>
+
+        Merci d'avoir exploré
+        les Archives de Pierre Makoce.
+
+    </p>
+
+</section>
+
+<section class="contact">
+
+    <p class="eyebrow">
+        RESTONS EN CONTACT
+    </p>
+
+    <h2>
+
+        Recevoir les prochaines archives
+
+    </h2>
+
+    <form id="newsletterForm">
+
+        <input type="text"
+               placeholder="Votre prénom">
+
+        <input type="email"
+               placeholder="Votre e-mail">
+
+        <button type="submit">
+
+            Rejoindre les Archives
+
+        </button>
+
+    </form>
+
+</section>
+
+<footer>
+
+    <a href="index.html"
+       class="brand">
+
+       Pierre <em>Makoce</em>
+
+    </a>
+
+    <span>
+        Mission Résistance • Sous le regard des aigles
+    </span>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
