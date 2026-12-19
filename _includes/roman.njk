@@ -149,9 +149,63 @@
         padding: 50px 6% 40px;
       }
     }
-  </style>
-</head>
 
+/* Menu mobile Pierre Makoce */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #b89a67;
+  color: #d4b780;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid #d4b780;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-header .site-navigation {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex;
+  }
+
+  .site-header .site-navigation a {
+    display: block;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(212,183,128,0.25);
+    text-align: left;
+  }
+
+}
+  
 <body>
 
   <header class="site-header">
@@ -160,7 +214,17 @@
       Pierre <em>Makoce</em>
     </a>
 
-    <nav>
+<button
+  type="button"
+  class="menu-toggle"
+  aria-label="Ouvrir le menu"
+  aria-expanded="false"
+  aria-controls="mobile-navigation">
+  ☰ <span>Menu</span>
+</button>
+
+    <nav id="mobile-navigation" class="site-navigation">
+    
       <a href="/#auteur">L'auteur</a>
       <a href="/#livres">Les livres</a>
       <a href="/#archives">Archives secrètes</a>
@@ -300,6 +364,46 @@
     });
     button.setAttribute("aria-pressed", "false");
   });
+</script>
+
+<script>
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#mobile-navigation");
+ 
+  if (menuButton && navigation) {
+ 
+    function closeMenu() {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    }
+ 
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+ 
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
+    });
+ 
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+ 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+ 
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        closeMenu();
+      }
+    });
+  }
 </script>
 
 </body>
