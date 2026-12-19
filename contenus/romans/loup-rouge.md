@@ -1,4 +1,6 @@
 ---
+layout: roman.njk
+permalink: /romans/loup-rouge/index.html
 title: Loup Rouge
 status: À paraître
 ---
