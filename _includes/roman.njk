@@ -135,6 +135,23 @@
         {{ content | safe }}
       </section>
 
+<script>
+  document.querySelectorAll(".roman-map-section .map-point")
+    .forEach(function(point) {
+
+      point.addEventListener("click", function() {
+
+        document.getElementById("locationTitle").textContent =
+          point.dataset.title;
+
+        document.getElementById("locationText").textContent =
+          point.dataset.text;
+
+      });
+
+    });
+</script>
+
       <div class="roman-links">
         <a href="/loup-rouge.html">
           Découvrir la carte interactive
