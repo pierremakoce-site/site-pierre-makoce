@@ -1,38 +1,161 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
+
   <title>{{ title }} | Pierre Makoce</title>
- 
+
+  <meta name="description"
+        content="Découvrez {{ title }}, un roman de Pierre Makoce.">
+
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .roman-page {
+      background: #f5f1ea;
+      color: #28231f;
+      min-height: 100vh;
+    }
+
+    .roman-intro {
+      padding: 90px 8% 65px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .roman-intro h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: normal;
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .roman-status {
+      display: inline-block;
+      color: #8a672e;
+      border: 1px solid #b89a67;
+      padding: 8px 18px;
+      margin: 20px 0 40px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .roman-content {
+      max-width: 780px;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .roman-content p {
+      margin-bottom: 1.5em;
+    }
+
+    .roman-cover {
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      margin: 30px 0;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .roman-links {
+      margin-top: 55px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .roman-links a {
+      color: #8a672e;
+      text-decoration: none;
+      border-bottom: 1px solid #b89a67;
+      padding-bottom: 6px;
+    }
+
+    .roman-links a:hover {
+      color: #28231f;
+    }
+
+    @media (max-width: 600px) {
+      .roman-intro {
+        padding: 50px 6% 40px;
+      }
+    }
+  </style>
 </head>
- 
+
 <body>
- 
-  <main class="roman">
- 
-    <h1>{{ title }}</h1>
- 
-    {% if cover %}
-      <img
-        src="{{ cover }}"
-        alt="Couverture du roman {{ title }}"
-        class="couverture-roman">
-    {% endif %}
- 
-    <p class="statut-roman">{{ status }}</p>
- 
-    <section class="presentation-roman">
-      {{ content | safe }}
-    </section>
- 
-    <p>
-      <a href="/">Retour à l'accueil</a>
-    </p>
- 
+
+  <header class="site-header">
+
+    <a href="/" class="brand">
+      Pierre <em>Makoce</em>
+    </a>
+
+    <nav>
+      <a href="/#auteur">L'auteur</a>
+      <a href="/#livres">Les livres</a>
+      <a href="/#archives">Archives secrètes</a>
+      <a href="/#bureau">Le bureau</a>
+      <a href="/#laboratoire">Laboratoire</a>
+      <a href="/#contact">Contact</a>
+      <a href="/avis-lecteurs.html">Avis des lecteurs</a>
+    </nav>
+
+  </header>
+
+  <main class="roman-page">
+
+    <article class="roman-intro">
+
+      <p class="eyebrow dark">
+        ROMAN HISTORIQUE · PIERRE MAKOCE
+      </p>
+
+      <h1>{{ title }}</h1>
+
+      {% if status %}
+        <span class="roman-status">{{ status }}</span>
+      {% endif %}
+
+      {% if cover %}
+        <div>
+          <img
+            src="{{ cover }}"
+            alt="Couverture du roman {{ title }}"
+            class="roman-cover">
+        </div>
+      {% endif %}
+
+      <section class="roman-content prose">
+        {{ content | safe }}
+      </section>
+
+      <div class="roman-links">
+        <a href="/loup-rouge.html">
+          Découvrir la carte interactive
+        </a>
+
+        <a href="/#livres">
+          Retour aux romans
+        </a>
+      </div>
+
+    </article>
+
   </main>
- 
+
+  <footer>
+    <a href="/" class="brand">
+      Pierre <em>Makoce</em>
+    </a>
+
+    <span>© Pierre Makoce</span>
+  </footer>
+
 </body>
 </html>
