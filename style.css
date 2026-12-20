@@ -28,3 +28,326 @@
 .brevo-form-frame{width:100%;max-width:620px;min-height:520px;margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .brevo-form-frame iframe{display:block;width:100%;height:520px;border:0;background:#fff}
 @media(max-width:560px){.brevo-form-frame,.brevo-form-frame iframe{min-height:560px;height:560px}}
+
+.lien-editeur {
+  margin: 35px 0;
+  text-align: center;
+}
+
+.bouton-editeur {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #8a672e;
+  color: white;
+  border: 1px solid #b89a67;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.bouton-editeur:hover {
+  background: #38291c;
+  color: white;
+}
+
+.bouton-editeur:focus-visible {
+  outline: 3px solid #b89a67;
+  outline-offset: 3px;
+}
+/* =====================================
+   LABORATOIRE DES LECTEURS
+   ===================================== */
+
+#laboratoire {
+  background: #f5f1ea;
+  color: #28231f;
+}
+
+/* Conteneur principal */
+
+#futureBookForm {
+  max-width: 760px;
+  margin: 45px auto 0;
+  padding: 40px;
+  background: #fffdf9;
+  border: 1px solid #d8c8ac;
+  box-shadow: 0 12px 35px rgba(40, 35, 31, 0.08);
+}
+
+/* Introduction */
+
+#futureBookForm .form-intro {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #51483f;
+  margin-bottom: 35px;
+}
+
+/* Intitulés */
+
+#futureBookForm label {
+  display: block;
+  margin: 25px 0 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #382f25;
+}
+
+/* Champs */
+
+#futureBookForm input:not([type="checkbox"]),
+#futureBookForm select,
+#futureBookForm textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #cbbda8;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #28231f;
+  font: inherit;
+  line-height: 1.5;
+}
+
+/* Effet de sélection */
+
+#futureBookForm input:focus,
+#futureBookForm select:focus,
+#futureBookForm textarea:focus {
+  outline: 2px solid #b89a67;
+  outline-offset: 2px;
+  border-color: #8a672e;
+}
+
+/* Zones de texte */
+
+#futureBookForm textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Consentement */
+
+#futureBookForm .form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+#futureBookForm .form-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: #8a672e;
+}
+
+/* Confidentialité */
+
+#futureBookForm .privacy-note {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #62594f;
+  margin: 25px 0;
+}
+
+/* Bouton d'envoi */
+
+#futureBookForm button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 17px 25px;
+  background: #8a672e;
+  color: #ffffff;
+  border: 1px solid #8a672e;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#futureBookForm button[type="submit"]:hover {
+  background: #38291c;
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 600px) {
+
+  #futureBookForm {
+    margin-top: 30px;
+    padding: 24px 18px;
+  }
+
+  #futureBookForm .form-intro {
+    font-size: 1rem;
+  }
+
+  #futureBookForm label {
+    margin-top: 20px;
+  }
+
+}
+#contact .brevo-form-frame {
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto;
+  display: flex;
+  justify-content: center;
+}
+
+#contact .brevo-form-frame iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 520px;
+  border: 0;
+}
+
+/* ==================================
+   NEWSLETTER BREVO - VERSION MOBILE
+   ================================== */
+
+@media (max-width: 600px) {
+
+  #contact {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  #contact .brevo-form-frame {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto;
+    overflow: hidden;
+  }
+
+  #contact .brevo-form-frame iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 650px;
+    min-height: 650px;
+    border: none;
+  }
+
+  #contact .privacy-note {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+}
+/* Newsletter : bouton mobile */
+
+.brevo-mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  #contact .brevo-form-frame {
+    display: none;
+  }
+
+  #contact .brevo-mobile {
+    display: block;
+    margin: 35px auto;
+    text-align: center;
+  }
+
+  #contact .brevo-mobile-button {
+    display: inline-block;
+    padding: 16px 24px;
+    background: #8a672e;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #b89a67;
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  #contact .brevo-mobile-button:hover {
+    background: #38291c;
+  }
+
+  #contact .brevo-mobile-button:focus-visible {
+    outline: 3px solid #d4b780;
+    outline-offset: 4px;
+  }
+}
+
+/* MENU MOBILE - PAGE D'ACCUEIL */
+
+.menu-toggle {
+  display: none;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #b89a67;
+  color: #d4b780;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid #d4b780;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-block;
+  }
+
+  .site-header .site-navigation {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex;
+  }
+
+  .site-header .site-navigation a {
+    display: block;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(212,183,128,0.25);
+  }
+}
+/* Correction du menu mobile de l'accueil */
+
+@media (max-width: 768px) {
+
+  .site-header .site-navigation {
+    display: none !important;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+  }
+
+}

@@ -2,430 +2,390 @@
 <html lang="fr">
 
 <head>
+    <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Pierre Makoce | Auteur de romans historiques</title>
-
     <meta name="description"
-        content="Site officiel de Pierre Makoce. Romans historiques, sagas familiales, archives secrètes, coulisses de l'écriture et extraits inédits.">
-
+        content="Site officiel de Pierre Makoce. Romans historiques, sagas familiales, archives, coulisses de l'écriture et extraits inédits.">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .book-card .book-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            align-items: center
+        }
+
+        .book-card .book-actions a {
+            display: inline-block;
+            padding: 10px 14px;
+            border: 1px solid #b89a67;
+            color: #d9bd8c;
+            text-decoration: none;
+            font: 600 12px/1.4 system-ui, sans-serif;
+            letter-spacing: .3px;
+            transition: background .2s, color .2s
+        }
+
+        .book-card .book-actions a:hover,
+        .book-card .book-actions a:focus-visible {
+            background: #b89a67;
+            color: #201b18
+        }
+
+        .book-card .book-actions a:focus-visible {
+            outline: 3px solid #e4c58b;
+            outline-offset: 3px
+        }
+    </style>
 </head>
 
 <body>
+  <header class="site-header">
 
-    <!-- HEADER -->
+  <a href="#accueil" class="brand">
+    Pierre <em>Makoce</em>
+  </a>
 
-    <header class="site-header">
+  <button
+    type="button"
+    class="menu-toggle"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="mobile-navigation">
+    ☰ MENU
+  </button>
 
-        <a href="#accueil" class="brand">
-            Pierre <em>Makoce</em>
-        </a>
+ <nav id="mobile-navigation" class="site-navigation">
 
-        <nav>
+    <a href="#auteur">L'auteur</a>
+    <a href="#livres">Les livres</a>
+    <a href="/archives.html">Archives</a>
+    <a href="#laboratoire">Laboratoire</a>
+    <a href="#contact">Contact</a>
+    <a href="avis-lecteurs.html">Avis des lecteurs</a>
 
-            <a href="#auteur">L'auteur</a>
+  </nav>
 
-            <a href="#livres">Les livres</a>
-
-            <a href="#archives">Archives secrètes</a>
-
-            <a href="#bureau">Le bureau</a>
-
-            <a href="#laboratoire">Laboratoire</a>
-
-            <a href="#contact">Contact</a>
-            <a href="avis-lecteurs.html">Avis des lecteurs</a>
-
-        </nav>
+</header>
 
     </header>
-
-    <!-- HERO -->
-
     <section class="hero" id="accueil">
-
         <div class="hero-image"></div>
-
         <div class="hero-copy">
-
-            <p class="eyebrow">
-                AUTEUR · ROMANCIER
-            </p>
-
-            <h1>
-                Pierre<br>
-                <em>Makoce</em>
-            </h1>
-
-            <p class="tagline">
-                Écrire pour raconter,<br>
-                transmettre et ne jamais oublier.
-            </p>
-
-            <p class="intro">
-                Des histoires humaines au croisement des destins individuels et de la Grande Histoire.
-            </p>
-
-            <a href="#livres" class="text-link">
-                Découvrir les romans
-            </a>
-
-        </div>
-
-        <img src="assets/ecrivain.jpg"
-             alt="Bureau d'écriture"
-             class="hero-writing-photo">
-
+            <p class="eyebrow">AUTEUR · ROMANCIER</p>
+            <h1>Pierre<br><em>Makoce</em></h1>
+            <p class="tagline">Écrire pour raconter,<br>transmettre et ne jamais oublier.</p>
+            <p class="intro">Des histoires humaines au croisement des destins individuels et de la Grande Histoire.</p>
+            <a href="#livres" class="text-link">Découvrir les romans</a>
+        </div><img src="assets/ecrivain.jpg" alt="Bureau d'écriture" class="hero-writing-photo">
     </section>
-
-    <!-- AUTEUR -->
-
     <section class="section" id="auteur">
-
-        <div class="section-kicker">
-            01 / L'AUTEUR
-        </div>
-
+        <div class="section-kicker">01 / L'AUTEUR</div>
         <div class="manifesto-grid">
-
             <div>
-
-                <p class="eyebrow dark">
-                    UN UNIVERS, DES DESTINS
-                </p>
-
-                <h2>
-                    Raconter les hommes<br>
-                    <em>et leur mémoire</em>
-                </h2>
-
+                <p class="eyebrow dark">UN UNIVERS, DES DESTINS</p>
+                <h2>Raconter les hommes<br><em>et leur mémoire</em></h2>
             </div>
-
             <div class="prose">
-
-                <p>
-                    Je suis Pierre Makoce, auteur de romans historiques et de sagas familiales.
-                </p>
-
-                <p>
-                    Mes récits explorent les liens humains, les héritages, les racines, les choix
-                    individuels et les grandes périodes qui ont façonné notre histoire.
-                </p>
-
-                <p>
-                    De l'univers lakota aux heures sombres de la Seconde Guerre mondiale,
-                    chaque roman est nourri par des recherches historiques et par une attention
-                    particulière portée aux personnages.
-                </p>
-
+                <p>Je suis Pierre Makoce, auteur de romans historiques et de sagas familiales.</p>
+                <p>Mes récits explorent les liens humains, les héritages, les racines, les choix individuels et les
+                    grandes périodes qui ont façonné notre histoire.</p>
+                <p>De l'univers lakota aux heures sombres de la Seconde Guerre mondiale, chaque roman est nourri par des
+                    recherches historiques et par une attention particulière portée aux personnages.</p>
             </div>
-
         </div>
+        <!-- LES COULISSES DE L'ÉCRITURE -->
 
+<div class="auteur-coulisses">
+
+  <h3>Dans les coulisses de l'écriture</h3>
+
+  <img
+    src="assets/ecrivain.jpg"
+    class="bureau-photo"
+    alt="Bureau d'écriture">
+
+  <p>
+    C'est ici que prennent forme mes personnages,
+    leurs histoires et les univers qui les entourent.
+    Chaque roman naît d'une rencontre entre
+    l'imagination, les recherches historiques
+    et le plaisir de raconter.
+  </p>
+
+</div>
     </section>
-
-    <!-- LIVRES -->
-
     <section class="books section" id="livres">
-
-        <div class="section-kicker light-kicker">
-            02 / LES ROMANS
-        </div>
-
+        <div class="section-kicker light-kicker">02 / LES ROMANS</div>
         <div class="section-heading">
-
             <div>
-
-                <p class="eyebrow">
-                    SAGAS ET ROMANS
-                </p>
-
-                <h2>
-                    Des histoires<br>
-                    <em>qui traversent le temps</em>
-                </h2>
-
+                <p class="eyebrow">SAGAS ET ROMANS</p>
+                <h2>Des histoires<br><em>qui traversent le temps</em></h2>
             </div>
-
         </div>
-
         <div class="book-grid">
 
             <article class="book-card">
+  <a href="eclats-vie-1.html" class="book-link"
+     aria-label="Découvrir Éclats de Vie Tome I">
 
-                <img src="assets/eclats-de-vie-tome-1.jpg"
-                     alt="Éclats de Vie Tome 1"
-                     class="book-cover">
+    <img src="assets/eclats-de-vie-tome-1.jpg"
+         alt="Couverture d'Éclats de Vie Tome I"
+         class="book-cover">
 
-                <h3>Éclats de Vie Tome I</h3>
+    <h3>Éclats de Vie Tome I</h3>
 
-                <p>
-                    Une fresque familiale inspirée des terres lakotas.
-                </p>
+    <p>
+      Une fresque familiale inspirée des terres lakotas.
+    </p>
 
-            </article>
+  </a>
+</article>
 
-            <article class="book-card">
+<article class="book-card">
 
-                <a href="eclats-vie-2.html" aria-label="Découvrir Éclats de Vie Tome II et son défi de lecture">
-                <img src="assets/eclats-de-vie-tome-2.jpg"
-                     alt="Éclats de Vie Tome 2"
-                     class="book-cover">
+  <a href="eclats-vie-2.html"
+     class="book-link"
+     aria-label="Découvrir Éclats de Vie Tome II">
 
-                <h3>Éclats de Vie Tome II</h3>
+    <img src="assets/eclats-de-vie-tome-2.jpg"
+         alt="Couverture d'Éclats de Vie Tome II"
+         class="book-cover">
 
-                <p>
-                    La saga se poursuit entre les plaines dakotas et Montréal.
-                </p>
-                </a>
+    <h3>Éclats de Vie Tome II</h3>
 
-            </article>
+    <p>
+      La saga se poursuit entre les plaines
+      dakotas et Montréal.
+    </p>
 
-            <article class="book-card">
+  </a>
 
-                <img src="assets/lecho-des-origines.jpg"
-                     alt="L'Écho des Origines"
-                     class="book-cover">
+</article>
 
-                <h3>L'Écho des Origines</h3>
+<article class="book-card">
+  <a href="echo-origines.html"
+     class="book-link"
+     aria-label="Découvrir L'Écho des origines">
 
-                <p>
-                    Une nouvelle génération plongée dans la Première Guerre mondiale.
-                </p>
+    <img src="assets/lecho-des-origines.jpg"
+         alt="Couverture de L'Écho des origines"
+         class="book-cover">
 
-            </article>
+    <h3>L'Écho des origines</h3>
 
-            <article class="book-card">
+    <p>
+      Une nouvelle génération plongée
+      dans la Première Guerre mondiale.
+    </p>
 
-                <div class="book-placeholder wolf">
+  </a>
+</article>
 
-                    Loup Rouge
+<article class="book-card">
+  <a href="/romans/loup-rouge/"
+     class="book-link"
+     aria-label="Découvrir Loup Rouge">
 
-                </div>
+    <img src="assets/Liam Arrière plan plaine Bisons Henriette Rosalie 3 sépia.jpg"
+         alt="Couverture de Loup Rouge"
+         class="book-cover">
 
-                <h3>Loup Rouge</h3>
+    <h3>Loup Rouge</h3>
 
-                <p>
-                    Une grande fresque historique au cœur de l'Amérique du Nord.
-                </p>
+    <p>
+      Une grande fresque historique au cœur
+      de l'Amérique du Nord.
+    </p>
 
-            </article>
+  </a>
+</article>
+
+<article class="book-card">
+  <a href="aigles.html"
+     class="book-link"
+     aria-label="Découvrir Sous le regard des aigles">
+
+    <img src="assets/SousLeRegardDesAigles.jpg"
+         alt="Couverture de Loup Rouge"
+         class="book-cover">
+
+    <h3>Sous le regard des aigles</h3>
+
+    <p>
+      Un roman historique au cœur de la Seconde Guerre mondiale,
+      entre destins individuels et Résistance.
+    </p>
+
+  </a>
+</article>
 
         </div>
-
     </section>
-
-    <!-- ARCHIVES -->
-
-    <section class="archives section" id="archives">
-
-        <div class="section-kicker">
-            03 / LES ARCHIVES SECRÈTES
-        </div>
-
-        <p class="eyebrow dark">
-            JOUER · DÉCOUVRIR · LIRE
-        </p>
-
-        <h2>
-            Les Archives secrètes<br>
-            <em>de Pierre Makoce</em>
-        </h2>
-
-        <p class="archives-intro">
-
-            Résolvez des énigmes,
-            débloquez des extraits inédits,
-            découvrez des documents de recherche
-            et accédez aux coulisses de la création.
-
-        </p>
-
-        <div class="archive-grid">
-
-            <a href="eclats-vie-1.html" class="archive-card">
-
-                <h3>Éclats de Vie I</h3>
-
-                <p>
-                    Dossier Lakota n°1
-                </p>
-
-            </a>
-
-            <a href="eclats-vie-2.html" class="archive-card">
-
-                <h3>Éclats de Vie II</h3>
-
-                <p>
-                    Dossier Lakota n°2
-                </p>
-
-            </a>
-
-            <a href="echo-origines.html" class="archive-card">
-
-                <h3>L'Écho des Origines</h3>
-
-                <p>
-                    Archives familiales
-                </p>
-
-            </a>
-
-            <a href="/romans/loup-rouge/" class="archive-card">
-
-                <h3>Loup Rouge</h3>
-
-                <p>
-                    Le Réseau du Loup Rouge
-                </p>
-
-            </a>
-
-            <a href="aigles.html" class="archive-card">
-
-                <h3>Sous le regard des aigles</h3>
-
-                <p>
-                    Mission Résistance
-                </p>
-
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- BUREAU -->
-
-    <section class="section" id="bureau">
-
-        <div class="section-kicker">
-            04 / LE BUREAU DE L'AUTEUR
-        </div>
-
-        <h2>
-            Dans les coulisses<br>
-            <em>de l'écriture</em>
-        </h2>
-
-        <img src="assets/ecrivain.jpg"
-             class="bureau-photo"
-             alt="Bureau d'écriture">
-
-        <p>
-            Notes de travail, recherches historiques,
-            photographies, cartes et documents
-            ayant inspiré les romans.
-        </p>
-
-    </section>
-
-    <!-- LABORATOIRE -->
 
     <section class="section" id="laboratoire">
+        <div class="section-kicker">04 / LE LABORATOIRE DES LECTEURS</div>
+        <h2>Et si le prochain roman<br><em>naissait aussi de vos idées ?</em></h2>
+<form
+  id="futureBookForm"
+  name="idees-lecteurs"
+  method="POST"
+  action="/merci.html"
+  data-netlify="true"
+  netlify-honeypot="bot-field">
 
-        <div class="section-kicker">
-            05 / LE LABORATOIRE DES LECTEURS
-        </div>
+  <p class="form-intro">
+    Une époque, un personnage, un lieu ou une intrigue vous inspire ?
+    Partagez votre idée et contribuez à nourrir mon imagination.
+  </p>
 
-        <h2>
-            Et si le prochain roman<br>
-            <em>naissait aussi de vos idées ?</em>
-        </h2>
+  <p hidden>
+    <label>Ne pas remplir :
+      <input name="bot-field">
+    </label>
+  </p>
 
-        <form id="futureBookForm">
+  <label for="prenom">Votre prénom ou pseudonyme</label>
+  <input id="prenom" name="prenom" type="text"
+         maxlength="80" placeholder="Comment vous appeler ?">
 
-            <label>
-                Quelle période historique vous attire le plus ?
-            </label>
+  <label for="email-lecteur">Votre adresse e-mail (facultatif)</label>
+  <input id="email-lecteur" name="email" type="email"
+         placeholder="Pour vous répondre si nécessaire">
 
-            <select>
+  <label for="epoque">Quelle époque historique vous attire ?</label>
+  <select id="epoque" name="epoque" required>
+    <option value="">Choisissez une période</option>
+    <option>XVIIIe siècle</option>
+    <option>XIXe siècle</option>
+    <option>Première Guerre mondiale</option>
+    <option>Seconde Guerre mondiale</option>
+    <option>Années 1950</option>
+    <option>Années 1960</option>
+    <option>Années 1970</option>
+    <option>Années 1980</option>
+    <option>Années 1990</option>
+    <option>Années 2000</option>
+    <option>Autre</option>
 
-                <option>Far West</option>
+  </select>
 
-                <option>Moyen Âge</option>
+  <label for="lieu">Dans quel lieu ou quelle région ?</label>
+  <input id="lieu" name="lieu" type="text"
+         placeholder="Un pays, une ville, un territoire...">
 
-                <option>Première Guerre mondiale</option>
+  <label for="personnage">Quel personnage imaginez-vous ?</label>
+  <textarea id="personnage" name="personnage" rows="4"
+            placeholder="Un personnage réel ou imaginaire..."></textarea>
 
-                <option>Seconde Guerre mondiale</option>
+  <label for="intrigue">Quelle histoire aimeriez-vous découvrir ?</label>
+  <textarea id="intrigue" name="intrigue" rows="6" required
+            placeholder="Racontez votre idée librement..."></textarea>
 
-                <option>Années 1950</option>
+  <label class="form-consent">
+    <input type="checkbox" name="accord" value="oui" required>
+    J'accepte que mon idée puisse inspirer un futur récit.
+  </label>
 
-            </select>
+  <p class="privacy-note">
+    Vos informations seront utilisées pour examiner votre proposition
+    et, si vous indiquez votre adresse, éventuellement vous répondre.
+    Aucune inscription à la newsletter n'est effectuée.
+  </p>
 
-            <label>
-                Quel personnage aimeriez-vous rencontrer ?
-            </label>
-
-            <textarea rows="5"></textarea>
-
-            <label>
-                Une idée d'intrigue ?
-            </label>
-
-            <textarea rows="8"></textarea>
-
-            <button type="submit">
-                Envoyer mes idées
-            </button>
-
-        </form>
-
+  <button type="submit">Proposer mon idée</button>
+</form>
     </section>
+<section class="contact section" id="contact">
 
-    <!-- CONTACT -->
+  <p class="eyebrow">RESTONS EN CONTACT</p>
 
-    <section class="contact section" id="contact">
+  <h2>
+    Rejoignez la communauté<br>
+    <em>des lecteurs</em>
+  </h2>
 
-        <p class="eyebrow">
-            RESTONS EN CONTACT
-        </p>
+  <p>
+    Recevez les nouvelles de mes romans,
+    mes recherches historiques et mes prochaines publications.
+  </p>
 
-        <h2>
-            Rejoignez la communauté<br>
-            <em>des lecteurs</em>
-        </h2>
+  <div class="brevo-form-frame">
+    <iframe
+      src="https://1ccc7537.sibforms.com/serve/MUIFANH7kt-MqWcWbHwmizy3XPDWHVKw5sx3AwYs7Lkl7yx2fiR9YDDQr9lxjeHr0RgivyCUENhJYqtcKs2QsbbZA2ja7Yf8wGjPwMX8RI0F1f__6N5c751JhIYkPhMYIV_sTfiR7fPn9Vd4yT6N1Q5lEQ3mcAIS2EQYWGEQ9-siN2rIcfn1H4MmNDDSM76sS_0f5tbo0e0pj6j1ig=="
+      title="Inscription à la newsletter Pierre Makoce"
+      loading="lazy"
+      width="100%"
+      height="520"
+      style="border:0;"
+      scrolling="auto">
+    </iframe>
+  </div>
+  <div class="brevo-mobile">
+  <a
+    href="https://1ccc7537.sibforms.com/serve/MUIFANH7kt-MqWcWbHwmizy3XPDWHVKw5sx3AwYs7Lkl7yx2fiR9YDDQr9lxjeHr0RgivyCUENhJYqtcKs2QsbbZA2ja7Yf8wGjPwMX8RI0F1f__6N5c751JhIYkPhMYIV_sTfiR7fPn9Vd4yT6N1Q5lEQ3mcAIS2EQYWGEQ9-siN2rIcfn1H4MmNDDSM76sS_0f5tbo0e0pj6j1ig=="
+    target="_blank"
+    rel="noopener noreferrer"
+    class="brevo-mobile-button">
+    ✉ S'inscrire à la newsletter
+  </a>
+</div>
 
-        <form id="newsletterForm">
+  <p class="privacy-note">
+    Votre inscription est gérée par Brevo.
+    Vous pourrez vous désinscrire à tout moment
+    grâce au lien présent dans chaque newsletter.
+  </p>
 
-            <input
-                type="text"
-                placeholder="Votre prénom">
-
-            <input
-                type="email"
-                placeholder="Votre adresse e-mail">
-
-            <button type="submit">
-
-                Rejoindre les Archives
-
-            </button>
-
-        </form>
-
-    </section>
-
-    <footer>
-
-        <a href="#accueil" class="brand">
-
-            Pierre <em>Makoce</em>
-
-        </a>
-
-        <span>
-            © Pierre Makoce
-        </span>
-
-    </footer>
-
+</section>
+    <footer><a href="#accueil" class="brand">Pierre <em>Makoce</em></a><span>© Pierre Makoce</span></footer>
     <script src="script.js"></script>
+    <script>
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#mobile-navigation");
 
+  if (menuButton && navigation) {
+
+    function fermerMenu() {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      menuButton.textContent = "☰ MENU";
+    }
+
+    menuButton.addEventListener("click", () => {
+      const ouvert = navigation.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(ouvert));
+      menuButton.setAttribute(
+        "aria-label",
+        ouvert ? "Fermer le menu" : "Ouvrir le menu"
+      );
+
+      menuButton.textContent = ouvert ? "✕ FERMER" : "☰ MENU";
+    });
+
+    navigation.querySelectorAll("a").forEach(lien => {
+      lien.addEventListener("click", fermerMenu);
+    });
+
+    document.addEventListener("keydown", evenement => {
+      if (evenement.key === "Escape") {
+        fermerMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        fermerMenu();
+      }
+    });
+
+  }
+</script>
 </body>
 
 </html>

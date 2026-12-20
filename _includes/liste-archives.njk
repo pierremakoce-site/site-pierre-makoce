@@ -1,0 +1,33 @@
+{% set nombreArchives = 0 %}
+
+{% for archive in collections.archives %}
+
+  {% if archive.data.categorie == categorieRecherchee %}
+
+    {% if nombreArchives == 0 %}
+      <ul class="archive-documents">
+    {% endif %}
+
+    <li>
+      <a href="{{ archive.url }}">
+        {{ archive.data.title }}
+      </a>
+
+      {% if archive.data.resume %}
+        <p>{{ archive.data.resume }}</p>
+      {% endif %}
+    </li>
+
+    {% set nombreArchives = nombreArchives + 1 %}
+
+  {% endif %}
+
+{% endfor %}
+
+{% if nombreArchives > 0 %}
+  </ul>
+{% else %}
+  <div class="empty-state">
+    Les premières archives de cette catégorie seront bientôt disponibles.
+  </div>
+{% endif %}

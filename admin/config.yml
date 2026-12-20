@@ -20,6 +20,9 @@ collections:
       - {label: "Couverture", name: "cover", widget: "image", required: false}
       - {label: "Statut", name: "status", widget: "select", options: ["Publié", "En écriture", "À paraître"]}
       - {label: "Présentation", name: "body", widget: "markdown"}
+      - {label: "Quatrième de couverture", name: "quatrieme", widget: "markdown", required: false}
+      - {label: "Nom de l'éditeur", name: "editeur", widget: "string", required: false}
+      - {label: "Lien vers l'éditeur", name: "lien_editeur", widget: "string", required: false}
 
   - name: "actualites"
     label: "Actualités littéraires"
@@ -37,12 +40,41 @@ collections:
     folder: "contenus/archives"
     create: true
     slug: "{{slug}}"
+
+    extension: "md"
+    format: "frontmatter"
+
     fields:
       - {label: "Titre", name: "title", widget: "string"}
+
+      - label: "Catégorie"
+        name: "categorie"
+        widget: "select"
+        options:
+          - "Documents historiques"
+          - "Photographies d'époque"
+          - "Cartes et territoires"
+          - "Peuples et cultures"
+          - "Événements historiques"
+          - "Coulisses des recherches"
+
       - {label: "Lieu ou période", name: "context", widget: "string", required: false}
+
+      - label: "Romans associés"
+        name: "romans_associes"
+        widget: "relation"
+        collection: "romans"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+        multiple: true
+        required: false
+
+      - {label: "Résumé", name: "resume", widget: "text", required: false}
       - {label: "Photographie", name: "image", widget: "image", required: false}
       - {label: "Document PDF", name: "document", widget: "file", required: false}
-      - {label: "Texte", name: "body", widget: "markdown"}
+      - {label: "Sources historiques", name: "sources", widget: "text", required: false}
+      - {label: "Article", name: "body", widget: "markdown"}
 
   - name: "bureau"
     label: "Le bureau de l'auteur"

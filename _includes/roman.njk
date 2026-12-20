@@ -13,6 +13,28 @@
 <link rel="stylesheet" href="/style.css">
 
 <style>
+.ireland-maps {
+  margin: 50px 0 65px;
+}
+
+.ireland-maps h3,
+.roman-map-section > h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: normal;
+  margin: 35px 0 20px;
+}
+
+.ireland-maps p {
+  max-width: 750px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.ireland-maps .map-container {
+  margin-bottom: 55px;
+}
+
   /* Style de la carte */
   .roman-map-section {
   margin-top: 70px;
@@ -279,44 +301,43 @@
     de l'Irlande aux terres d'Amérique.
   </p>
 
-  <div class="map-container">
-    <img
-      src="/assets/carte-amerique.jpg"
-      alt="Carte historique des territoires lakotas et du parcours de Liam"
-      class="story-map">
-  </div>
-
-  <div class="map-locations">
+<div class="map-locations">
 
     <h3>Explorez les étapes du voyage</h3>
 
     <div class="map-buttons">
 
       <button type="button" class="location-btn"
-        data-title="Irlande"
-        data-text="Terre natale de Liam O'Connor.">
+        data-title="Lieu où vécu Liam avant de partir"
+        data-text="Au sud-est de l’Irlande, entre les comtés de Carlow et de Wexford, le Mount Leinster domine les paysages vallonnés des Blackstairs Mountains. Ses pentes couvertes de bruyères et de landes s’abaissent vers de vertes vallées, parsemées de fermes isolées, de prairies et de petits villages aux maisons de pierre. Sous un ciel souvent chargé de nuages, les chemins bordés de haies serpentent à travers une campagne paisible, façonnée par des siècles de vie rurale.
+
+C’est dans cette terre rude et généreuse, où la beauté des paysages contraste avec la dureté de l’existence paysanne, que Liam a grandi. Une terre profondément ancrée dans ses souvenirs, qu’il devra pourtant abandonner lors de la Grande Famine, pour prendre le chemin de l’Amérique et d’un avenir incertain..">
         Irlande
       </button>
 
       <button type="button" class="location-btn"
-        data-title="Montréal"
-        data-text="Lieu où une partie de la famille poursuit son histoire.">
+        data-title="Montréal, refuge au bord du Saint-Laurent"
+        data-text="Au 19ème siècle, Montréal s’étend au bord du majestueux fleuve Saint-Laurent, au pied du mont Royal. La ville mêle encore ses ruelles anciennes, ses maisons de pierre et ses clochers aux quartiers populaires qui grandissent au rythme des arrivées de nouveaux immigrants. Sur les quais, les navires venus d’Europe déchargent leurs marchandises et débarquent des familles en quête d’une vie meilleure. Les rues résonnent de langues et d’accents différents, tandis que les marchés, les ateliers et les commerces témoignent d’une ville en pleine transformation.
+
+Pour Liam et sa famille qui ont fuis les USA, Montréal représente une terre d’espérance, mais aussi de nouvelles épreuves. ils trouvent refuge dans les quartiers ouvriers, où les familles s’entassent dans des logements modestes et où le travail ne garantit pas toujours de quoi vivre dignement. Pourtant, au milieu de cette agitation, des solidarités se nouent, des communautés se reconstruisent et l’espoir renaît peu à peu.
+
+C’est dans cette ville ouverte sur le fleuve et sur l’immensité du continent que la famille de Liam trouve un abri. Loin du territoire Lakota qu’elle a dû abandonner, Montréal devient une étape de survie, un refuge fragile et peut-être le premier lieu où envisager un nouvel avenir.">
         Montréal
       </button>
 
       <button type="button" class="location-btn"
-        data-title="Territoires lakotas"
-        data-text="Lieu des rencontres qui vont transformer le destin de Liam.">
+        data-title="Le territoire des Lakotas, au cœur des Grandes Plaines"
+        data-text="En 1850, au cœur de l'Amérique du Nord, s'étend le vaste territoire des Lakotas, entre les rives du Missouri, les grandes prairies de la Platte et les reliefs sacrés des Black Hills. Une terre immense, ouverte sur l'horizon, où les herbes hautes ondulent sous le vent et où les troupeaux de bisons se déplacent au gré des saisons. Les rivières bordées de peupliers, les collines lointaines et les vastes plaines composent un paysage d'une beauté sauvage, à la fois généreux et exigeant.
+
+Sur ces terres, les Lakotas vivent au rythme de la nature, de leurs chevaux et des migrations des bisons. Leurs campements de tipis se déplacent au fil des saisons, leurs familles se regroupent autour du feu et leur existence repose sur des liens profonds entre les hommes, les animaux, la terre et le monde spirituel. Les Black Hills, Paha Sapa, occupent une place sacrée dans leur histoire et leur identité.
+
+C'est dans cet univers de liberté, de traditions et de vastes horizons que Liam découvre sa nouvelle nation. Un peuple fier, dont les terres ancestrales commencent pourtant à être menacées par l'avancée des colons et les ambitions grandissantes des États-Unis. Pour Liam, cette rencontre sera celle d'un autre monde, d'une autre manière de vivre et d'une nouvelle appartenance.">
         Territoires lakotas
       </button>
 
-      <button type="button" class="location-btn"
-        data-title="Montagnes Rocheuses"
-        data-text="Frontière naturelle entre plusieurs mondes.">
-        Montagnes Rocheuses
-      </button>
-
     </div>
+
+ 
   </div>
 
   <div class="map-info" aria-live="polite">
@@ -324,6 +345,54 @@
     <p id="locationText">
       Sélectionnez un lieu pour découvrir son importance dans le roman.
     </p>
+  </div>
+
+<!-- PREMIÈRE CARTE : L'IRLANDE -->
+
+<div class="ireland-maps">
+
+  <h3>L'Irlande, terre natale de Liam</h3>
+
+  <p>
+    Avant de traverser l'Atlantique, Liam O'Connor grandit
+    dans le comté de Carlow, près de Mount Leinster.
+  </p>
+
+  <div class="map-container">
+    <img
+      src="/assets/Irlande complet.jpg"
+      alt="Carte générale de l'Irlande et localisation du comté de Carlow"
+      class="story-map"
+      loading="lazy">
+  </div>
+
+  <!-- DEUXIÈME CARTE : LE DÉPART -->
+
+  <h3>De la ferme de Liam à New Ross</h3>
+
+  <p>
+    Des terres de son enfance jusqu'au port de New Ross,
+    découvrez les derniers lieux traversés par Liam
+    avant son départ pour l'Amérique.
+  </p>
+
+  <div class="map-container">
+    <img
+      src="/assets/Irlande Liam.jpg"
+      alt="Carte du parcours de Liam entre White Rocks et New Ross"
+      class="story-map"
+      loading="lazy">
+  </div>
+
+</div>
+
+    <h3>Le Nouveau Monde</h3>
+
+  <div class="map-container">
+    <img
+      src="/assets/carte-amerique.jpg"
+      alt="Carte historique des territoires lakotas et du parcours de Liam"
+      class="story-map">
   </div>
 
 </section>
@@ -372,40 +441,49 @@
 <script>
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#mobile-navigation");
- 
+
   if (menuButton && navigation) {
- 
-    function closeMenu() {
+
+    function fermerMenu() {
       navigation.classList.remove("open");
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      menuButton.innerHTML = "☰ <span>MENU</span>";
     }
- 
+
     menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
- 
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+      const ouvert = navigation.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(ouvert));
       menuButton.setAttribute(
         "aria-label",
-        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+        ouvert ? "Fermer le menu" : "Ouvrir le menu"
       );
+
+      menuButton.innerHTML = ouvert
+        ? "✕ <span>FERMER</span>"
+        : "☰ <span>MENU</span>";
     });
- 
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
+
+    // Fermeture après sélection d'une rubrique
+    navigation.querySelectorAll("a").forEach(lien => {
+      lien.addEventListener("click", fermerMenu);
     });
- 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
+
+    // Fermeture avec la touche Échap
+    document.addEventListener("keydown", evenement => {
+      if (evenement.key === "Escape") {
+        fermerMenu();
       }
     });
- 
+
+    // Réinitialisation en mode ordinateur
     window.addEventListener("resize", () => {
       if (window.innerWidth > 768) {
-        closeMenu();
+        fermerMenu();
       }
     });
+
   }
 </script>
 

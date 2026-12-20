@@ -1,0 +1,5 @@
+{
+  "layout": "archive.njk",
+  "tags": ["archives"],
+  "permalink": "/archives/{{ page.fileSlug }}/index.html"
+}

@@ -1,4 +1,7 @@
 export default function(eleventyConfig) {
+  eleventyConfig.addCollection("archives", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("contenus/archives/*.md");
+  });
 
   // Conserver les ressources du site
   eleventyConfig.addPassthroughCopy("assets");
@@ -23,6 +26,8 @@ export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("eclats-vie-1.html");
   eleventyConfig.addPassthroughCopy("eclats-vie-2.html");
   eleventyConfig.addPassthroughCopy("echo-origines.html");
+  eleventyConfig.addPassthroughCopy("merci.html");
+
 
   return {
     dir: {
