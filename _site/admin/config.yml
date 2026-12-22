@@ -1,0 +1,109 @@
+backend:
+  name: github
+  repo: pierremakoce-site/site-pierre-makoce
+  branch: main
+
+locale: fr
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+
+  - name: "romans"
+    label: "Mes romans"
+    folder: "contenus/romans"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Couverture", name: "cover", widget: "image", required: false}
+      - {label: "Statut", name: "status", widget: "select", options: ["Publié", "En écriture", "À paraître"]}
+      - {label: "Présentation", name: "body", widget: "markdown"}
+      - {label: "Quatrième de couverture", name: "quatrieme", widget: "markdown", required: false}
+      - {label: "Nom de l'éditeur", name: "editeur", widget: "string", required: false}
+      - {label: "Lien vers l'éditeur", name: "lien_editeur", widget: "string", required: false}
+
+  - name: "actualites"
+    label: "Actualités littéraires"
+    folder: "contenus/actualites"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Photographie", name: "image", widget: "image", required: false}
+      - {label: "Article", name: "body", widget: "markdown"}
+
+  - name: "archives"
+    label: "Archives historiques"
+    folder: "contenus/archives"
+    create: true
+    slug: "{{slug}}"
+
+    extension: "md"
+    format: "frontmatter"
+
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+
+      - label: "Catégorie"
+        name: "categorie"
+        widget: "select"
+        options:
+          - "Documents historiques"
+          - "Photographies d'époque"
+          - "Cartes et territoires"
+          - "Peuples et cultures"
+          - "Événements historiques"
+          - "Coulisses des recherches"
+
+      - {label: "Lieu ou période", name: "context", widget: "string", required: false}
+
+      - label: "Romans associés"
+        name: "romans_associes"
+        widget: "relation"
+        collection: "romans"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+        multiple: true
+        required: false
+
+      - {label: "Résumé", name: "resume", widget: "text", required: false}
+      - {label: "Photographie", name: "image", widget: "image", required: false}
+      - {label: "Document PDF", name: "document", widget: "file", required: false}
+      - {label: "Sources historiques", name: "sources", widget: "text", required: false}
+      - {label: "Article", name: "body", widget: "markdown"}
+
+  - name: "bureau"
+    label: "Le bureau de l'auteur"
+    folder: "contenus/bureau"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Texte", name: "body", widget: "markdown"}
+
+  - name: "mediatheque"
+    label: "Photographies et documents"
+    folder: "contenus/mediatheque"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - label: "Titre"
+        name: "title"
+        widget: "string"
+      - label: "Photographie"
+        name: "image"
+        widget: "image"
+        required: false
+      - label: "Document PDF"
+        name: "document"
+        widget: "file"
+        required: false
+      - label: "Description"
+        name: "body"
+        widget: "markdown"
+        required: false

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Loup Rouge | Pierre Makoce</title>
+
+  <meta name="description"
+        content="Découvrez Loup Rouge, un roman de Pierre Makoce.">
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+.ireland-maps {
+  margin: 50px 0 65px;
+}
+
+.ireland-maps h3,
+.roman-map-section > h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: normal;
+  margin: 35px 0 20px;
+}
+
+.ireland-maps p {
+  max-width: 750px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.ireland-maps .map-container {
+  margin-bottom: 55px;
+}
+
+  /* Style de la carte */
+  .roman-map-section {
+  margin-top: 70px;
+  padding-top: 45px;
+  border-top: 1px solid #c8b99d;
+}
+
+.roman-map-section h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: normal;
+}
+
+.map-container {
+  max-width: 100%;
+  margin: 35px auto;
+}
+
+.story-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #b89a67;
+}
+
+.map-locations {
+  margin: 35px 0;
+  text-align: center;
+}
+
+.map-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.location-btn {
+  padding: 12px 20px;
+  border: 1px solid #b89a67;
+  background: transparent;
+  color: #8a672e;
+  cursor: pointer;
+}
+
+.location-btn:hover,
+.location-btn.active {
+  background: #8a672e;
+  color: white;
+}
+
+.location-btn:focus-visible {
+  outline: 3px solid #28231f;
+  outline-offset: 3px;
+}
+
+.map-info {
+  padding: 25px;
+  background: #eae2d5;
+  border-left: 3px solid #b89a67;
+  line-height: 1.7;
+}
+
+    .roman-page {
+      background: #f5f1ea;
+      color: #28231f;
+      min-height: 100vh;
+    }
+
+    .roman-intro {
+      padding: 90px 8% 65px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .roman-intro h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: normal;
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .roman-status {
+      display: inline-block;
+      color: #8a672e;
+      border: 1px solid #b89a67;
+      padding: 8px 18px;
+      margin: 20px 0 40px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .roman-content {
+      max-width: 780px;
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .roman-content p {
+      margin-bottom: 1.5em;
+    }
+
+    .roman-cover {
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      margin: 30px 0;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .roman-links {
+      margin-top: 55px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .roman-links a {
+      color: #8a672e;
+      text-decoration: none;
+      border-bottom: 1px solid #b89a67;
+      padding-bottom: 6px;
+    }
+
+    .roman-links a:hover {
+      color: #28231f;
+    }
+
+    @media (max-width: 600px) {
+      .roman-intro {
+        padding: 50px 6% 40px;
+      }
+    }
+
+/* Menu mobile Pierre Makoce */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #b89a67;
+  color: #d4b780;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid #d4b780;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-header .site-navigation {
+    display: none;
+    flex-basis: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex;
+  }
+
+  .site-header .site-navigation a {
+    display: block;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(212,183,128,0.25);
+    text-align: left;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a href="/" class="brand">
+      Pierre <em>Makoce</em>
+    </a>
+
+<button
+  type="button"
+  class="menu-toggle"
+  aria-label="Ouvrir le menu"
+  aria-expanded="false"
+  aria-controls="mobile-navigation">
+  ☰ <span>Menu</span>
+</button>
+
+    <nav id="mobile-navigation" class="site-navigation">
+    
+      <a href="/#auteur">L'auteur</a>
+      <a href="/#livres">Les livres</a>
+      <a href="/#archives">Archives secrètes</a>
+      <a href="/#bureau">Le bureau</a>
+      <a href="/#laboratoire">Laboratoire</a>
+      <a href="/#contact">Contact</a>
+      <a href="/avis-lecteurs.html">Avis des lecteurs</a>
+    </nav>
+
+  </header>
+
+  <main class="roman-page">
+
+    <article class="roman-intro">
+
+      <p class="eyebrow dark">
+        ROMAN HISTORIQUE · PIERRE MAKOCE
+      </p>
+
+      <h1>Loup Rouge</h1>
+
+      
+        <span class="roman-status">À paraître</span>
+      
+
+      
+
+      <section class="roman-content prose">
+        <p>J'ai grandi bercé par les westerns. Dès mon enfance, les grands espaces de l'Ouest américain, les récits d'aventure et les peuples qui les habitaient ont nourri mon imaginaire. Derrière les histoires de conquête et les figures héroïques qui peuplaient ces films, j'étais déjà fasciné par les cultures amérindiennes, leur histoire, leurs traditions et leur rapport au monde. Enfant, j'étais même persuadé que mon père était indien.</p>
+<p>C'est en 1992, alors que j'étais étudiant et que venait de sortir Danse avec les loups, que j'ai commencé l'écriture de Loup Rouge. Ce film a ravivé une envie ancienne : raconter une autre histoire de l'Ouest américain, en donnant toute leur place à ceux qui en furent les premiers habitants.</p>
+<p>Mon intérêt pour les peuples autochtones ne s'est toutefois pas construit uniquement au travers de la littérature et du cinéma. J'ai eu l'occasion de vivre aux États-Unis en tant qu’expatrié et d'y rencontrer notamment des membres de la nation cherokee. Ces échanges, ainsi que l'observation de la société américaine, ont profondément enrichi mon regard. J'y ai pris conscience de la manière dont les héritages de la conquête, de la ségrégation et des discriminations continuent d'influencer la vie des communautés autochtones, afro-américaines et latino-américaines.</p>
+<p>Je souhaite aussi montrer que cette histoire n'appartient pas seulement au passé. Les conséquences des politiques de dépossession, d'assimilation et d'exclusion demeurent perceptibles aujourd'hui. Cette prise de conscience a renforcé mon désir de raconter l'histoire des peuples autochtones non comme une page refermée de l'Histoire, mais comme une mémoire toujours vivante.</p>
+<p>Au fil de mes recherches, j'ai découvert des cultures d'une immense richesse, des sociétés structurées par des liens familiaux et communautaires forts, une spiritualité profondément ancrée dans la nature et une vision du monde qui m'a durablement marqué. J'ai également pris la mesure des violences subies par ces peuples, mais aussi de leur remarquable capacité de résistance et de transmission.</p>
+<p>Mon intention n'était ni d'écrire un réquisitoire ni de dresser le portrait idéalisé d'un monde disparu. J'ai souhaité raconter au travers de mes personnages la vie des hommes et des femmes dans toute leur humanité, avec leurs forces, leurs faiblesses, leurs contradictions et leurs aspirations. Je voulais montrer la complexité d'une rencontre entre deux univers culturels que tout semblait opposer.</p>
+<p>C'est à travers le regard de Liam O'Connor, jeune Irlandais contraint à l'exil par la Grande Famine, que j'ai choisi de raconter cette histoire. Liam constitue un point d'entrée naturel pour le lecteur occidental. En découvrant les Oglalas, il ne trouve pas seulement un refuge ; il découvre une autre manière de vivre, de penser et d'habiter le monde. Son parcours devient progressivement celui d'une transformation profonde, jusqu'à faire de cette culture une part essentielle de son identité.</p>
+<p>À travers lui, j'ai souhaité explorer les thèmes de la rencontre, de l'apprentissage de l'autre, de la fraternité et du sentiment d'appartenance. Mais aussi montrer que la compréhension mutuelle exige l'écoute, le respect et la remise en question de ses propres certitudes.</p>
+<p>La résistance des peuples autochtones constitue l'autre pilier du roman. Leur histoire ne se résume pas aux guerres, aux déplacements forcés ou aux massacres. Elle est aussi celle de générations qui ont continué à transmettre leur langue, leurs traditions, leur mémoire et leur identité malgré les tentatives répétées de les en priver. Cette résistance se poursuit encore aujourd'hui sous d'autres formes et mérite toujours d'être entendue.</p>
+<p>Enfin, leur rapport au vivant résonne particulièrement avec les interrogations contemporaines. À l'heure où les bouleversements environnementaux nous obligent à repenser notre place dans le monde, certaines conceptions autochtones fondées sur l'interdépendance et le respect des équilibres naturels offrent des pistes de réflexion précieuses. Je ne prétends pas que ces sociétés constituaient un modèle idéal, mais je suis convaincu que leur regard sur le monde continue de nous interpeller.</p>
+<p>Loup Rouge est ainsi bien plus qu'un roman d'aventure ou un western historique. C'est une histoire de déracinement et de renaissance, de transmission, de fidélité, de résistance et de mémoire. C'est aussi le récit d'une rencontre capable de transformer profondément un homme et, à travers lui, d'éclairer une histoire trop souvent racontée du seul point de vue des conquérants.</p>
+<p>Ce roman constitue le premier volet d'une saga familiale et historique qui se déploie sur plusieurs générations et de part et d'autre de l'Atlantique. L'histoire de Liam O'Connor et de ses descendants se poursuit dans Éclats de Vie, dont les deux premiers tomes sont déjà parus, puis dans L'Écho des Origines. Ces romans explorent la manière dont les événements de l'Histoire façonnent les destins individuels et familiaux, transmettent les blessures mais aussi les valeurs, les héritages et la mémoire.</p>
+<p>Cette saga continue aujourd'hui de s'enrichir. J'ai notamment entrepris l'écriture d'un nouveau roman consacré à la Seconde Guerre mondiale. J'y poursuis la même démarche : raconter l’Histoire à travers le regard de celles et ceux qui la vivent, la subissent ou lui résistent. Cette articulation entre destin collectif et destin individuel constitue le fil conducteur de mon travail d'écriture.</p>
+<p>Après plus de trente années de réflexion, de recherches et de réécriture, je souhaite aujourd'hui partager Loup Rouge avec les lecteurs. Mon ambition est de les entraîner dans une vaste fresque humaine et historique, tout en leur donnant envie de découvrir, au-delà de la fiction, la richesse de la culture lakota et l'histoire de femmes et d'hommes qui ont lutté, et luttent encore, pour préserver leur identité et faire reconnaître leurs droits.</p>
+
+      </section>
+
+<section class="roman-map-section" id="carte">
+
+  <p class="eyebrow dark">
+    SUR LES TRACES DE LIAM O'CONNOR
+  </p>
+
+  <h2>Les chemins de <em>Liam</em></h2>
+
+  <p>
+    Découvrez les lieux qui jalonnent le voyage de Liam,
+    de l'Irlande aux terres d'Amérique.
+  </p>
+
+<div class="map-locations">
+
+    <h3>Explorez les étapes du voyage</h3>
+
+    <div class="map-buttons">
+
+      <button type="button" class="location-btn"
+        data-title="Lieu où vécu Liam avant de partir"
+        data-text="Au sud-est de l’Irlande, entre les comtés de Carlow et de Wexford, le Mount Leinster domine les paysages vallonnés des Blackstairs Mountains. Ses pentes couvertes de bruyères et de landes s’abaissent vers de vertes vallées, parsemées de fermes isolées, de prairies et de petits villages aux maisons de pierre. Sous un ciel souvent chargé de nuages, les chemins bordés de haies serpentent à travers une campagne paisible, façonnée par des siècles de vie rurale.
+
+C’est dans cette terre rude et généreuse, où la beauté des paysages contraste avec la dureté de l’existence paysanne, que Liam a grandi. Une terre profondément ancrée dans ses souvenirs, qu’il devra pourtant abandonner lors de la Grande Famine, pour prendre le chemin de l’Amérique et d’un avenir incertain..">
+        Irlande
+      </button>
+
+      <button type="button" class="location-btn"
+        data-title="Montréal, refuge au bord du Saint-Laurent"
+        data-text="Au 19ème siècle, Montréal s’étend au bord du majestueux fleuve Saint-Laurent, au pied du mont Royal. La ville mêle encore ses ruelles anciennes, ses maisons de pierre et ses clochers aux quartiers populaires qui grandissent au rythme des arrivées de nouveaux immigrants. Sur les quais, les navires venus d’Europe déchargent leurs marchandises et débarquent des familles en quête d’une vie meilleure. Les rues résonnent de langues et d’accents différents, tandis que les marchés, les ateliers et les commerces témoignent d’une ville en pleine transformation.
+
+Pour Liam et sa famille qui ont fuis les USA, Montréal représente une terre d’espérance, mais aussi de nouvelles épreuves. ils trouvent refuge dans les quartiers ouvriers, où les familles s’entassent dans des logements modestes et où le travail ne garantit pas toujours de quoi vivre dignement. Pourtant, au milieu de cette agitation, des solidarités se nouent, des communautés se reconstruisent et l’espoir renaît peu à peu.
+
+C’est dans cette ville ouverte sur le fleuve et sur l’immensité du continent que la famille de Liam trouve un abri. Loin du territoire Lakota qu’elle a dû abandonner, Montréal devient une étape de survie, un refuge fragile et peut-être le premier lieu où envisager un nouvel avenir.">
+        Montréal
+      </button>
+
+      <button type="button" class="location-btn"
+        data-title="Le territoire des Lakotas, au cœur des Grandes Plaines"
+        data-text="En 1850, au cœur de l'Amérique du Nord, s'étend le vaste territoire des Lakotas, entre les rives du Missouri, les grandes prairies de la Platte et les reliefs sacrés des Black Hills. Une terre immense, ouverte sur l'horizon, où les herbes hautes ondulent sous le vent et où les troupeaux de bisons se déplacent au gré des saisons. Les rivières bordées de peupliers, les collines lointaines et les vastes plaines composent un paysage d'une beauté sauvage, à la fois généreux et exigeant.
+
+Sur ces terres, les Lakotas vivent au rythme de la nature, de leurs chevaux et des migrations des bisons. Leurs campements de tipis se déplacent au fil des saisons, leurs familles se regroupent autour du feu et leur existence repose sur des liens profonds entre les hommes, les animaux, la terre et le monde spirituel. Les Black Hills, Paha Sapa, occupent une place sacrée dans leur histoire et leur identité.
+
+C'est dans cet univers de liberté, de traditions et de vastes horizons que Liam découvre sa nouvelle nation. Un peuple fier, dont les terres ancestrales commencent pourtant à être menacées par l'avancée des colons et les ambitions grandissantes des États-Unis. Pour Liam, cette rencontre sera celle d'un autre monde, d'une autre manière de vivre et d'une nouvelle appartenance.">
+        Territoires lakotas
+      </button>
+
+    </div>
+
+ 
+  </div>
+
+  <div class="map-info" aria-live="polite">
+    <h3 id="locationTitle">Découvrez le voyage de Liam</h3>
+    <p id="locationText">
+      Sélectionnez un lieu pour découvrir son importance dans le roman.
+    </p>
+  </div>
+
+<!-- PREMIÈRE CARTE : L'IRLANDE -->
+
+<div class="ireland-maps">
+
+  <h3>L'Irlande, terre natale de Liam</h3>
+
+  <p>
+    Avant de traverser l'Atlantique, Liam O'Connor grandit
+    dans le comté de Carlow, près de Mount Leinster.
+  </p>
+
+  <div class="map-container">
+    <img
+      src="/assets/Irlande complet.jpg"
+      alt="Carte générale de l'Irlande et localisation du comté de Carlow"
+      class="story-map"
+      loading="lazy">
+  </div>
+
+  <!-- DEUXIÈME CARTE : LE DÉPART -->
+
+  <h3>De la ferme de Liam à New Ross</h3>
+
+  <p>
+    Des terres de son enfance jusqu'au port de New Ross,
+    découvrez les derniers lieux traversés par Liam
+    avant son départ pour l'Amérique.
+  </p>
+
+  <div class="map-container">
+    <img
+      src="/assets/Irlande Liam.jpg"
+      alt="Carte du parcours de Liam entre White Rocks et New Ross"
+      class="story-map"
+      loading="lazy">
+  </div>
+
+</div>
+
+    <h3>Le Nouveau Monde</h3>
+
+  <div class="map-container">
+    <img
+      src="/assets/carte-amerique.jpg"
+      alt="Carte historique des territoires lakotas et du parcours de Liam"
+      class="story-map">
+  </div>
+
+</section>
+
+      <div class="roman-links">
+
+        <a href="/#livres">
+          Retour aux romans
+        </a>
+      </div>
+
+    </article>
+
+  </main>
+
+  <footer>
+    <a href="/" class="brand">
+      Pierre <em>Makoce</em>
+    </a>
+
+    <span>© Pierre Makoce</span>
+  </footer>
+
+  <script>
+  document.querySelectorAll(".location-btn").forEach(button => {
+    button.addEventListener("click", () => {
+
+      document.querySelectorAll(".location-btn").forEach(btn => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      document.getElementById("locationTitle").textContent =
+        button.dataset.title;
+
+      document.getElementById("locationText").textContent =
+        button.dataset.text;
+    });
+    button.setAttribute("aria-pressed", "false");
+  });
+</script>
+
+<script>
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#mobile-navigation");
+
+  if (menuButton && navigation) {
+
+    function fermerMenu() {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      menuButton.innerHTML = "☰ <span>MENU</span>";
+    }
+
+    menuButton.addEventListener("click", () => {
+      const ouvert = navigation.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(ouvert));
+      menuButton.setAttribute(
+        "aria-label",
+        ouvert ? "Fermer le menu" : "Ouvrir le menu"
+      );
+
+      menuButton.innerHTML = ouvert
+        ? "✕ <span>FERMER</span>"
+        : "☰ <span>MENU</span>";
+    });
+
+    // Fermeture après sélection d'une rubrique
+    navigation.querySelectorAll("a").forEach(lien => {
+      lien.addEventListener("click", fermerMenu);
+    });
+
+    // Fermeture avec la touche Échap
+    document.addEventListener("keydown", evenement => {
+      if (evenement.key === "Escape") {
+        fermerMenu();
+      }
+    });
+
+    // Réinitialisation en mode ordinateur
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        fermerMenu();
+      }
+    });
+
+  }
+</script>
+
+</body>
+</html>

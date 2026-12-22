@@ -351,3 +351,33 @@
   }
 
 }
+/* Newsletter Brevo sur les pages des romans */
+
+@media (max-width: 600px) {
+
+  .newsletter-invite .brevo-form-frame {
+    display: none;
+  }
+
+  .newsletter-invite .brevo-mobile {
+    display: block;
+    margin: 30px auto;
+    text-align: center;
+  }
+
+  .newsletter-invite .brevo-mobile-button {
+    display: inline-block;
+    padding: 16px 24px;
+    background: #8a672e;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #b89a67;
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .newsletter-invite .brevo-mobile-button:hover {
+    background: #38291c;
+  }
+}

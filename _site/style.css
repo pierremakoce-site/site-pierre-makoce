@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--ink:#211c19;--paper:#f4f0e9;--cream:#fbf9f5;--rust:#a65d43;--gold:#c6a779;--muted:#756b61;--line:rgba(48,39,32,.16);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--shadow:0 22px 60px rgba(28,21,16,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans)}img{max-width:100%;display:block}a{color:inherit}::selection{background:#d8c3a5;color:var(--ink)}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:15px clamp(22px,6vw,92px);background:rgba(33,28,25,.97);color:#f8f3eb;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}.brand{text-decoration:none;font:600 29px var(--serif);letter-spacing:-.7px;white-space:nowrap}.brand em{color:var(--gold);font-weight:500}.site-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,28px);flex-wrap:wrap}.site-header nav a{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;text-decoration:none;color:#e8dfd3;transition:color .2s}.site-header nav a:hover{color:var(--gold)}
+.hero{position:relative;isolation:isolate;min-height:620px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,#655142,#30251f 48%,#1d1916);color:#fff;padding:90px clamp(24px,10vw,150px)}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(24,20,17,.94),rgba(24,20,17,.75) 47%,rgba(24,20,17,.15))}.hero:after{content:"";position:absolute;inset:22px;z-index:-1;border:1px solid rgba(221,194,153,.22);pointer-events:none}.hero-image{position:absolute;inset:0;z-index:-3;background:url('assets/portrait-pierre-makoce.jpg') center 38%/cover;opacity:.82}.hero-copy{position:relative;z-index:2;max-width:650px}.eyebrow{margin:0 0 18px;color:#d0ad7b;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}.eyebrow.dark{color:var(--rust)}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.03;letter-spacing:-.7px}h1{font-size:clamp(64px,9vw,116px);margin:0 0 24px}h1 em,h2 em{color:var(--gold);font-weight:400}.tagline{font:clamp(25px,3vw,37px)/1.16 var(--serif);margin:0 0 22px}.intro{max-width:520px;color:#e0d7cc;font-size:15px}.text-link{display:inline-flex;gap:22px;align-items:center;margin-top:24px;padding-bottom:7px;border-bottom:1px solid #c5a77b;color:#f1dfc4;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}.hero-writing-photo{position:absolute;right:8%;bottom:0;width:min(22vw,270px);max-height:210px;object-fit:cover;opacity:.72;border:7px solid rgba(255,255,255,.12);box-shadow:var(--shadow)}
+.section{padding:100px clamp(24px,9vw,135px);background:var(--paper)}.section-kicker{margin-bottom:44px;color:var(--rust);font-size:10px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}.manifesto-grid,.wip-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:9%;align-items:center}.section h2,.contact h2{margin:0 0 25px;font-size:clamp(42px,5.3vw,70px)}.section h2 em{color:var(--rust)}.prose{max-width:650px;color:#5f554c}.prose p{margin:0 0 18px}.dark-link{color:#81452f;border-color:var(--rust)}
+.books{background:var(--ink);color:#f5eee4}.light-kicker{color:#c8a77a}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}.section-heading h2{margin-bottom:0}.heading-aside{max-width:290px;color:#c5b8a8;font:21px/1.4 var(--serif)}.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.book-card{min-width:0;padding:15px 15px 22px;background:#2c2520;border:1px solid rgba(255,255,255,.1);transition:transform .25s,border-color .25s}.book-card:hover{transform:translateY(-6px);border-color:rgba(201,169,123,.55)}.book-card>a{text-decoration:none}.book-cover{width:100%;height:310px;object-fit:contain;background:#211c19;margin-bottom:20px}.book-card h3{font-size:26px;margin:9px 0;color:#f6eee3}.book-card p{color:#c9bfb2;font-size:13px;line-height:1.7}.book-meta{font-size:9px!important;letter-spacing:1.8px;text-transform:uppercase;color:#c5a477!important}.status{display:inline-block;margin-top:8px;color:#d0b58c;font-size:10px;letter-spacing:1px;text-transform:uppercase}.book-placeholder{height:310px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:20px;background:linear-gradient(145deg,#604331,#211c19);color:#e5c99f;font:45px/.95 var(--serif)}
+.archives{background:#e8dfd2}.archives h2{font-size:clamp(42px,5vw,66px);margin:0 0 22px}.archives-intro{max-width:650px;color:var(--muted);margin-bottom:38px}.archive-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.archive-card{min-height:185px;padding:24px 19px;display:flex;flex-direction:column;justify-content:end;text-decoration:none;color:#f7eee2;background:linear-gradient(155deg,rgba(33,28,25,.55),rgba(33,28,25,.96)),linear-gradient(135deg,#98775a,#3a2b23);border:1px solid rgba(80,57,42,.22);transition:transform .25s}.archive-card:hover{transform:translateY(-5px)}.archive-card h3{font-size:25px;margin:0 0 6px}.archive-card p{font-size:11px;letter-spacing:1px;color:#d9c7ad;margin:0}
+.bureau-photo{width:100%;max-width:850px;max-height:440px;object-fit:cover;margin:35px auto;box-shadow:var(--shadow)}.contact{background:var(--ink);color:#f5eee4;text-align:center}.contact>p:not(.eyebrow){max-width:650px;margin:15px auto;color:#c8bdb0}.contact h2 em{color:var(--gold)}footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px clamp(24px,8vw,110px);background:#171411;color:#c9beb0;font-size:12px}footer .brand{color:#fff}form:not(.reading-game form){max-width:680px;margin:35px auto 0;text-align:left}label{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}input,textarea,select{font:inherit}form input,form textarea,form select,.reading-game input,.reading-game textarea{width:100%;padding:13px 15px;border:1px solid #c9bdae;border-radius:3px;background:#fffdf9;color:var(--ink)}form textarea{resize:vertical}button{padding:13px 22px;border:0;border-radius:2px;background:var(--rust);color:white;font:600 11px var(--sans);letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}button:hover{background:#81452f;transform:translateY(-1px)}
+.reading-game{max-width:760px;margin:35px auto;background:var(--cream)!important;padding:clamp(22px,4vw,42px)!important;border:1px solid var(--line);border-radius:3px!important;box-shadow:var(--shadow)!important}.reading-game h3{font-size:34px}.reading-game input[type=number],.reading-game input[type=email],.reading-game textarea{display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0 16px;border:1px solid #c9bdae;border-radius:3px;font:inherit;background:#fff}.reading-game button{background:var(--rust);color:#fff;border:0;border-radius:2px;padding:13px 18px;cursor:pointer;margin:8px 8px 8px 0}.reading-game button:disabled{opacity:.45;cursor:not-allowed}.reading-game .secondary-button{background:#e8dfd4;color:#49382d}.reading-game [hidden]{display:none!important}.reading-game .consent-line{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:16px 0}.reading-game .consent-line input{width:auto;margin-top:4px}.reading-game .privacy-note{font-size:12px;color:#786e64;line-height:1.5}
+.reader-wrap{max-width:900px;margin:70px auto;padding:0 24px}.reader-card,.notice{padding:25px;background:var(--cream);border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0}.map-container{position:relative;max-width:1000px;margin:50px auto}.story-map{width:100%;border-radius:3px;box-shadow:var(--shadow)}.map-point{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border:0;border-radius:50%;background:var(--rust);color:white;cursor:pointer;font-size:20px}.map-point:hover{transform:translate(-50%,-50%) scale(1.2);background:#d86f5f}.map-info{max-width:700px;margin:30px auto 0;background:var(--cream);padding:25px;border:1px solid var(--line);box-shadow:var(--shadow)}
+@media(max-width:900px){.site-header{align-items:flex-start;flex-direction:column;gap:8px}.site-header nav{justify-content:flex-start}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.manifesto-grid,.wip-grid{grid-template-columns:1fr;gap:25px}.hero-writing-photo{display:none}}
+@media(max-width:560px){.site-header{padding:12px 20px}.brand{font-size:26px}.site-header nav{gap:9px 15px}.site-header nav a{font-size:9px}.hero{min-height:570px;padding:75px 28px}.hero:after{inset:12px}h1{font-size:66px}.section{padding:70px 23px}.book-grid{grid-template-columns:1fr 1fr;gap:12px}.book-card{padding:10px}.book-cover,.book-placeholder{height:220px}.book-card h3{font-size:21px}.archive-grid{grid-template-columns:1fr 1fr}.archive-card{min-height:155px;padding:17px}.archive-card h3{font-size:21px}.section-heading{display:block}.heading-aside{margin-top:20px}footer{flex-direction:column;text-align:center}}
+
+
+/* Jeux d'extraits : progression et inscription facultative */
+.reading-game input[type="number"], .reading-game input[type="email"] { width:100%; max-width:460px; display:block; margin:8px 0 16px; padding:12px 14px; border:1px solid #c9c4bb; border-radius:8px; font:inherit; }
+.reading-game button { margin:8px 8px 8px 0; }
+.reading-game [hidden] { display:none !important; }
+.unlocked-item { border-top:1px solid #ddd7ce; padding:12px 0; }
+.unlocked-item summary { cursor:pointer; font-weight:600; color:#4c4034; }
+.newsletter-invite { margin-top:28px; padding-top:8px; }
+.newsletter-invite .consent-line { display:flex; align-items:flex-start; gap:10px; max-width:720px; margin:12px 0; line-height:1.5; }
+.newsletter-invite .consent-line input { margin-top:5px; flex:0 0 auto; }
+.privacy-note { font-size:.86rem; color:#756e65; line-height:1.5; }
+
+/* Formulaire Brevo intégré */
+.brevo-form-frame{width:100%;max-width:620px;min-height:520px;margin:18px 0 8px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.brevo-form-frame iframe{display:block;width:100%;height:520px;border:0;background:#fff}
+@media(max-width:560px){.brevo-form-frame,.brevo-form-frame iframe{min-height:560px;height:560px}}
+
+.lien-editeur {
+  margin: 35px 0;
+  text-align: center;
+}
+
+.bouton-editeur {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #8a672e;
+  color: white;
+  border: 1px solid #b89a67;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.bouton-editeur:hover {
+  background: #38291c;
+  color: white;
+}
+
+.bouton-editeur:focus-visible {
+  outline: 3px solid #b89a67;
+  outline-offset: 3px;
+}
+/* =====================================
+   LABORATOIRE DES LECTEURS
+   ===================================== */
+
+#laboratoire {
+  background: #f5f1ea;
+  color: #28231f;
+}
+
+/* Conteneur principal */
+
+#futureBookForm {
+  max-width: 760px;
+  margin: 45px auto 0;
+  padding: 40px;
+  background: #fffdf9;
+  border: 1px solid #d8c8ac;
+  box-shadow: 0 12px 35px rgba(40, 35, 31, 0.08);
+}
+
+/* Introduction */
+
+#futureBookForm .form-intro {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #51483f;
+  margin-bottom: 35px;
+}
+
+/* Intitulés */
+
+#futureBookForm label {
+  display: block;
+  margin: 25px 0 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #382f25;
+}
+
+/* Champs */
+
+#futureBookForm input:not([type="checkbox"]),
+#futureBookForm select,
+#futureBookForm textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #cbbda8;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #28231f;
+  font: inherit;
+  line-height: 1.5;
+}
+
+/* Effet de sélection */
+
+#futureBookForm input:focus,
+#futureBookForm select:focus,
+#futureBookForm textarea:focus {
+  outline: 2px solid #b89a67;
+  outline-offset: 2px;
+  border-color: #8a672e;
+}
+
+/* Zones de texte */
+
+#futureBookForm textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Consentement */
+
+#futureBookForm .form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+#futureBookForm .form-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: #8a672e;
+}
+
+/* Confidentialité */
+
+#futureBookForm .privacy-note {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #62594f;
+  margin: 25px 0;
+}
+
+/* Bouton d'envoi */
+
+#futureBookForm button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 17px 25px;
+  background: #8a672e;
+  color: #ffffff;
+  border: 1px solid #8a672e;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#futureBookForm button[type="submit"]:hover {
+  background: #38291c;
+}
+
+/* Adaptation aux smartphones */
+
+@media (max-width: 600px) {
+
+  #futureBookForm {
+    margin-top: 30px;
+    padding: 24px 18px;
+  }
+
+  #futureBookForm .form-intro {
+    font-size: 1rem;
+  }
+
+  #futureBookForm label {
+    margin-top: 20px;
+  }
+
+}
+#contact .brevo-form-frame {
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto;
+  display: flex;
+  justify-content: center;
+}
+
+#contact .brevo-form-frame iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 520px;
+  border: 0;
+}
+
+/* ==================================
+   NEWSLETTER BREVO - VERSION MOBILE
+   ================================== */
+
+@media (max-width: 600px) {
+
+  #contact {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  #contact .brevo-form-frame {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto;
+    overflow: hidden;
+  }
+
+  #contact .brevo-form-frame iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 650px;
+    min-height: 650px;
+    border: none;
+  }
+
+  #contact .privacy-note {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+}
+/* Newsletter : bouton mobile */
+
+.brevo-mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  #contact .brevo-form-frame {
+    display: none;
+  }
+
+  #contact .brevo-mobile {
+    display: block;
+    margin: 35px auto;
+    text-align: center;
+  }
+
+  #contact .brevo-mobile-button {
+    display: inline-block;
+    padding: 16px 24px;
+    background: #8a672e;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #b89a67;
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  #contact .brevo-mobile-button:hover {
+    background: #38291c;
+  }
+
+  #contact .brevo-mobile-button:focus-visible {
+    outline: 3px solid #d4b780;
+    outline-offset: 4px;
+  }
+}
+
+/* MENU MOBILE - PAGE D'ACCUEIL */
+
+.menu-toggle {
+  display: none;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #b89a67;
+  color: #d4b780;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid #d4b780;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-block;
+  }
+
+  .site-header .site-navigation {
+    display: none;
+    width: 100%;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex;
+  }
+
+  .site-header .site-navigation a {
+    display: block;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(212,183,128,0.25);
+  }
+}
+/* Correction du menu mobile de l'accueil */
+
+@media (max-width: 768px) {
+
+  .site-header .site-navigation {
+    display: none !important;
+  }
+
+  .site-header .site-navigation.open {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+  }
+
+}
+/* Newsletter Brevo sur les pages des romans */
+
+@media (max-width: 600px) {
+
+  .newsletter-invite .brevo-form-frame {
+    display: none;
+  }
+
+  .newsletter-invite .brevo-mobile {
+    display: block;
+    margin: 30px auto;
+    text-align: center;
+  }
+
+  .newsletter-invite .brevo-mobile-button {
+    display: inline-block;
+    padding: 16px 24px;
+    background: #8a672e;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #b89a67;
+    border-radius: 4px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .newsletter-invite .brevo-mobile-button:hover {
+    background: #38291c;
+  }
+}

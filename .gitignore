@@ -1,8 +1,0 @@
-# Dépendances Node.js
-node_modules/
-
-# Site généré par Eleventy
-_site/
-
-# Cache Eleventy
-.cache/
