@@ -155,24 +155,46 @@
       {% endif %}
 
 {% if romans_associes and romans_associes.length %}
-  <section class="archive-sources">
-    <h2>Romans associés</h2>
-
-    <ul>
-      {% for roman in romans_associes %}
-        <li>
-          {% if roman == "Loup Rouge" %}
-            <a href="/romans/loup-rouge/" class="archive-roman-link">
-              {{ roman }}
-            </a>
-          {% else %}
+<section class="archive-sources">
+  <h2>Romans associés</h2>
+ 
+  <ul>
+    {% for roman in romans_associes %}
+      <li>
+        {% if roman == "Loup Rouge" %}
+          <a href="/romans/loup-rouge/" class="archive-roman-link">
             {{ roman }}
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
+          </a>
+ 
+        {% elif roman == "Sous le regard des aigles" %}
+          <a href="/aigles.html" class="archive-roman-link">
+            {{ roman }}
+          </a>
+ 
+        {% elif roman == "Éclats de vie - Tome I" %}
+          <a href="/eclats-vie-1.html" class="archive-roman-link">
+            {{ roman }}
+          </a>
+ 
+        {% elif roman == "Éclats de vie - Tome II" %}
+          <a href="/eclats-vie-2.html" class="archive-roman-link">
+            {{ roman }}
+          </a>
+ 
+        {% elif roman == "L'Écho des origines" %}
+          <a href="/echo-origines.html" class="archive-roman-link">
+            {{ roman }}
+          </a>
+ 
+        {% else %}
+          {{ roman }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endif %}
+
 
       <div class="archive-links">
         <a href="/archives.html">
