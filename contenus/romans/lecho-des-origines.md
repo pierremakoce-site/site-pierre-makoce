@@ -1,5 +1,5 @@
 ---
-title: L'Echo des origines
+title: L'Écho des origines
 cover: /assets/uploads/lecho-des-origines-couverture-complete.jpg
 status: Publié
 ---
