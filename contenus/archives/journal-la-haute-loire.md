@@ -1,5 +1,6 @@
 ---
 title: Journal La Haute-Loire
+categorie: Documents historiques
 context: Lundi-mardi 23-24 juin 1941
 image: /assets/uploads/la-haute-loire-23-juin-1941-1.jpg
 document: ""
