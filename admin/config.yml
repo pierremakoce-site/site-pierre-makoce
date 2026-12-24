@@ -2,6 +2,7 @@ backend:
   name: github
   repo: pierremakoce-site/site-pierre-makoce
   branch: test-eleventy
+  base_url: https://decap-auth-pierre-makoce.pierremakoce.workers.dev
 
 locale: fr
 
