@@ -141,6 +141,10 @@ permalink: /archives.html
   }
 }
 
+/* Amélioration de la lisibilité des titres */
+.archive-card h3 {
+  color: #38291c;
+}
 
 </style>
 </head>
@@ -161,66 +165,247 @@ permalink: /archives.html
 <div class="section-kicker">03 / LES ARCHIVES</div>
 <h2>Aux sources de mes romans</h2>
 <p class="archive-intro">Cette bibliothèque s'enrichira au fil de mes recherches : cartes, photographies, documents et notes historiques. Les jeux et extraits secrets, eux, restent dans les pages de chaque roman.</p>
+
 <div class="archive-grid">
-<article class="archive-card"><span class="number">01 / DOCUMENTS</span><h3>Documents historiques</h3><p>Archives, correspondances, témoignages et sources anciennes.</p><a href="#documents">Explorer cette rubrique →</a></article>
-<article class="archive-card"><span class="number">02 / IMAGES</span><h3>Photographies d'époque</h3><p>Visages, paysages et lieux témoins du passé.</p><a href="#photographies">Explorer cette rubrique →</a></article>
-<article class="archive-card"><span class="number">03 / GÉOGRAPHIE</span><h3>Cartes et territoires</h3><p>Espaces géographiques, itinéraires et frontières historiques.</p><a href="#cartes">Explorer cette rubrique →</a></article>
-<article class="archive-card"><span class="number">04 / CULTURES</span><h3>Peuples et cultures</h3><p>Traditions, héritages et rencontres entre les peuples.</p><a href="#cultures">Explorer cette rubrique →</a></article>
-<article class="archive-card"><span class="number">05 / HISTOIRE</span><h3>Événements historiques</h3><p>Les périodes et événements qui traversent mes romans.</p><a href="#evenements">Explorer cette rubrique →</a></article>
-<article class="archive-card"><span class="number">06 / ÉCRITURE</span><h3>Coulisses des recherches</h3><p>Notes de travail, découvertes et liens entre histoire et fiction.</p><a href="#coulisses">Explorer cette rubrique →</a></article>
+
+  <article class="archive-card">
+    <span class="number">01 / ROMANS</span>
+    <h3>Mes romans</h3>
+    <p>Découvrez mes romans, leurs univers et les histoires qui les inspirent.</p>
+    <a href="#romans">Explorer cette rubrique →</a>
+  </article>
+
+  <article class="archive-card">
+    <span class="number">02 / ACTUALITÉS</span>
+    <h3>Actualités littéraires</h3>
+    <p>Publications, annonces et nouvelles de mon activité d'auteur.</p>
+    <a href="#actualites">Explorer cette rubrique →</a>
+  </article>
+
+  <article class="archive-card">
+    <span class="number">03 / HISTOIRE</span>
+    <h3>Archives historiques</h3>
+    <p>Documents, témoignages et recherches qui nourrissent mes récits.</p>
+    <a href="#archives">Explorer cette rubrique →</a>
+  </article>
+
+  <article class="archive-card">
+    <span class="number">04 / ÉCRITURE</span>
+    <h3>Le bureau de l'auteur</h3>
+    <p>Notes de travail, réflexions et coulisses de l'écriture.</p>
+    <a href="#bureau">Explorer cette rubrique →</a>
+  </article>
+
+  <article class="archive-card">
+    <span class="number">05 / MÉDIATHÈQUE</span>
+    <h3>Photographies et documents</h3>
+    <p>Affiches, photographies, cartes et documents historiques illustrés.</p>
+    <a href="#mediatheque">Explorer cette rubrique →</a>
+  </article>
+
 </div>
-<!-- DOCUMENTS HISTORIQUES -->
-<section class="archive-detail" id="documents">
-  <h3>Documents historiques</h3>
-  <p>Les documents et leurs références historiques.</p>
 
-  {% set categorieRecherchee = "Documents historiques" %}
-  {% include "liste-archives.njk" %}
+<!-- MES ROMANS -->
+<section class="archive-detail" id="romans">
+  <h3>Mes romans</h3>
+  <p>Découvrez mes romans et les univers qui les inspirent.</p>
+
+  <div class="archive-documents-grid">
+
+    {% for roman in collections.romans %}
+      <article class="archive-document-card">
+
+        {% if roman.data.cover %}
+          <div class="archive-document-image">
+            <img
+              src="{{ roman.data.cover }}"
+              alt="Couverture de {{ roman.data.title }}"
+              loading="lazy">
+          </div>
+        {% endif %}
+
+        <div class="archive-document-content">
+
+          <h4>{{ roman.data.title }}</h4>
+
+          {% if roman.data.status %}
+            <p>{{ roman.data.status }}</p>
+          {% endif %}
+
+          <a href="{{ roman.url }}" class="archive-document-link">
+            Découvrir le roman →
+          </a>
+
+        </div>
+      </article>
+    {% endfor %}
+
+  </div>
 </section>
 
-<!-- PHOTOGRAPHIES -->
-<section class="archive-detail" id="photographies">
-  <h3>Photographies d'époque</h3>
-  <p>Photographies anciennes, légendes et sources.</p>
+<!-- ACTUALITÉS LITTÉRAIRES -->
+<section class="archive-detail" id="actualites">
+  <h3>Actualités littéraires</h3>
+  <p>Retrouvez mes dernières nouvelles, publications et annonces.</p>
 
-  {% set categorieRecherchee = "Photographies d'époque" %}
-  {% include "liste-archives.njk" %}
+  {% if collections.actualites.length > 0 %}
+
+    <div class="archive-documents-grid">
+
+      {% for actualite in collections.actualites | reverse %}
+
+        <article class="archive-document-card">
+
+          {% if actualite.data.image %}
+            <a href="{{ actualite.url }}" class="archive-document-image">
+              <img
+                src="{{ actualite.data.image }}"
+                alt="{{ actualite.data.title }}"
+                loading="lazy">
+            </a>
+          {% endif %}
+
+          <div class="archive-document-content">
+
+            <h4>{{ actualite.data.title }}</h4>
+            {% if actualite.data.date %}
+              <p class="archive-document-context">
+                {{ actualite.data.date | dateFr }}
+              </p>
+            {% endif %}
+            <a href="{{ actualite.url }}" class="archive-document-link">
+              Lire l'actualité →
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      Les premières actualités littéraires seront bientôt disponibles.
+    </div>
+  {% endif %}
 </section>
 
-<!-- CARTES -->
-<section class="archive-detail" id="cartes">
-  <h3>Cartes et territoires</h3>
-  <p>Les lieux réels qui inspirent mes récits.</p>
+<!-- ARCHIVES HISTORIQUES -->
+<section class="archive-detail" id="archives">
+  <h3>Archives historiques</h3>
+  <p>Documents, témoignages et recherches qui nourrissent mes romans.</p>
 
-  {% set categorieRecherchee = "Cartes et territoires" %}
-  {% include "liste-archives.njk" %}
+  <div class="archive-documents-grid">
+
+    {% for archive in collections.archives %}
+      <article class="archive-document-card">
+
+        {% if archive.data.image %}
+          <a href="{{ archive.url }}" class="archive-document-image">
+            <img
+              src="{{ archive.data.image }}"
+              alt="{{ archive.data.title }}"
+              loading="lazy">
+          </a>
+        {% endif %}
+
+        <div class="archive-document-content">
+
+          <h4>{{ archive.data.title }}</h4>
+
+          {% if archive.data.resume %}
+            <p>{{ archive.data.resume }}</p>
+          {% endif %}
+
+          <a href="{{ archive.url }}" class="archive-document-link">
+            Découvrir l'archive →
+          </a>
+
+        </div>
+      </article>
+    {% endfor %}
+
+  </div>
 </section>
 
-<!-- PEUPLES ET CULTURES -->
-<section class="archive-detail" id="cultures">
-  <h3>Peuples et cultures</h3>
-  <p>Recherches sur les cultures et les traditions.</p>
 
-  {% set categorieRecherchee = "Peuples et cultures" %}
-  {% include "liste-archives.njk" %}
+<!-- LE BUREAU DE L'AUTEUR -->
+<section class="archive-detail" id="bureau">
+  <h3>Le bureau de l'auteur</h3>
+  <p>Réflexions, notes de travail et coulisses de l'écriture.</p>
+
+  {% if collections.bureau.length > 0 %}
+
+    <div class="archive-documents-grid">
+
+      {% for article in collections.bureau %}
+        <article class="archive-document-card">
+          <div class="archive-document-content">
+
+            <h4>{{ article.data.title }}</h4>
+
+            <a href="{{ article.url }}" class="archive-document-link">
+              Lire l'article →
+            </a>
+
+          </div>
+        </article>
+      {% endfor %}
+
+    </div>
+
+  {% else %}
+
+    <div class="empty-state">
+      Les premiers articles du bureau de l'auteur seront bientôt disponibles.
+    </div>
+
+  {% endif %}
 </section>
 
-<!-- ÉVÉNEMENTS HISTORIQUES -->
-<section class="archive-detail" id="evenements">
-  <h3>Événements historiques</h3>
-  <p>Les événements historiques qui nourrissent mes romans.</p>
 
-  {% set categorieRecherchee = "Événements historiques" %}
-  {% include "liste-archives.njk" %}
-</section>
+<!-- PHOTOGRAPHIES ET DOCUMENTS -->
+<section class="archive-detail" id="mediatheque">
+  <h3>Photographies et documents</h3>
+  <p>Affiches, photographies, cartes et documents historiques illustrés.</p>
 
-<!-- COULISSES DES RECHERCHES -->
-<section class="archive-detail" id="coulisses">
-  <h3>Coulisses des recherches</h3>
-  <p>Les découvertes et les recherches derrière mes romans.</p>
+  <div class="archive-documents-grid">
 
-  {% set categorieRecherchee = "Coulisses des recherches" %}
-  {% include "liste-archives.njk" %}
+    {% for document in collections.mediatheque %}
+      <article class="archive-document-card">
+
+        {% if document.data.image %}
+          <a href="{{ document.url }}" class="archive-document-image">
+            <img
+              src="{{ document.data.image }}"
+              alt="{{ document.data.title }}"
+              loading="lazy">
+          </a>
+        {% endif %}
+
+        <div class="archive-document-content">
+
+          <h4>{{ document.data.title }}</h4>
+
+          {% if document.data.context %}
+            <p class="archive-document-context">
+              {{ document.data.context }}
+            </p>
+          {% endif %}
+
+          {% if document.data.romans_associes %}
+            <p class="archive-document-roman">
+              Roman associé :
+              {{ document.data.romans_associes | join(", ") }}
+            </p>
+          {% endif %}
+
+          <a href="{{ document.url }}" class="archive-document-link">
+            Découvrir le document →
+          </a>
+
+        </div>
+      </article>
+    {% endfor %}
+
+  </div>
 </section>
 
 <a href="/" class="back-link">

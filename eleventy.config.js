@@ -1,4 +1,15 @@
 export default function(eleventyConfig) {
+  // Affichage des dates en français
+eleventyConfig.addFilter("dateFr", function(date) {
+  if (!date) return "";
+
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Paris"
+  }).format(new Date(date));
+});
   eleventyConfig.addCollection("archives", function(collectionApi) {
     return collectionApi.getFilteredByGlob("contenus/archives/*.md");
   });
@@ -6,6 +17,21 @@ export default function(eleventyConfig) {
   // Collection des photographies et documents
 eleventyConfig.addCollection("mediatheque", function(collectionApi) {
   return collectionApi.getFilteredByGlob("contenus/mediatheque/*.md");
+});
+
+// Collection des romans
+eleventyConfig.addCollection("romans", function(collectionApi) {
+  return collectionApi.getFilteredByGlob("contenus/romans/*.md");
+});
+
+// Collection des actualités littéraires
+eleventyConfig.addCollection("actualites", function(collectionApi) {
+  return collectionApi.getFilteredByGlob("contenus/actualites/*.md");
+});
+
+// Collection du bureau de l'auteur
+eleventyConfig.addCollection("bureau", function(collectionApi) {
+  return collectionApi.getFilteredByGlob("contenus/bureau/*.md");
 });
 
   // Conserver les ressources du site
