@@ -3,6 +3,11 @@ export default function(eleventyConfig) {
     return collectionApi.getFilteredByGlob("contenus/archives/*.md");
   });
 
+  // Collection des photographies et documents
+eleventyConfig.addCollection("mediatheque", function(collectionApi) {
+  return collectionApi.getFilteredByGlob("contenus/mediatheque/*.md");
+});
+
   // Conserver les ressources du site
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("admin");
