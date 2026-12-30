@@ -24,6 +24,26 @@
 
 {% endfor %}
 
+{% for document in collections.mediatheque %}
+
+  {% if document.data.categorie == categorieRecherchee %}
+
+    {% if nombreArchives == 0 %}
+      <ul class="archive-documents">
+    {% endif %}
+
+    <li>
+      <a href="{{ document.url }}">
+        {{ document.data.title }}
+      </a>
+    </li>
+
+    {% set nombreArchives = nombreArchives + 1 %}
+
+  {% endif %}
+
+{% endfor %}
+
 {% if nombreArchives > 0 %}
   </ul>
 {% else %}

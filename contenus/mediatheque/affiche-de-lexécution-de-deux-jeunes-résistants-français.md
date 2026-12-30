@@ -1,5 +1,6 @@
 ---
 title: Affiche de l'exécution de deux jeunes résistants français.
+categorie: "Documents historiques"
 image: /assets/uploads/20261223_163002.jpg
 ---
 Il s'agit d'un avis officiel bilingue, allemand et français, publié par les autorités militaires allemandes d'occupation.

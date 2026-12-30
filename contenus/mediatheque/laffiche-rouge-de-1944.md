@@ -1,5 +1,6 @@
 ---
 title: L'Affiche rouge de 1944.
+categorie: "Documents historiques"
 image: /assets/uploads/20261223_163256.jpg
 ---
 L'affiche présente les photographies de dix résistants appartenant aux **FTP-MOI** (Francs-tireurs et partisans de la Main-d'œuvre immigrée).

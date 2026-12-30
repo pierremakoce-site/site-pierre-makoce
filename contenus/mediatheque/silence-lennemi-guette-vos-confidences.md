@@ -1,5 +1,6 @@
 ---
 title: Silence l'ennemi guette vos confidences.
+categorie: "Documents historiques"
 image: /assets/uploads/20261223_163037.jpg
 ---
 Cette affiche appartient à la propagande française du début de la Seconde Guerre mondiale. Elle a été conçue avant la défaite française de juin 1940.
