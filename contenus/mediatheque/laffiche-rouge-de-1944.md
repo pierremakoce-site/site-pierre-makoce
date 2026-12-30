@@ -1,6 +1,13 @@
 ---
 title: L'Affiche rouge de 1944.
+categorie: Photographies d'époque
+romans_associes:
+  - Sous le regard des aigles
 image: /assets/uploads/20261223_163256.jpg
+sources: "Cette affiche provient du coffret de l’encyclopédie « La Résistance »,
+  publiée aux Éditions des Mille et Une Nuits, qui rassemble des documents
+  d’époque : tracts, affiches, imprimés et journaux diffusés pendant la Seconde
+  Guerre mondiale."
 ---
 L'affiche présente les photographies de dix résistants appartenant aux **FTP-MOI** (Francs-tireurs et partisans de la Main-d'œuvre immigrée).
 
