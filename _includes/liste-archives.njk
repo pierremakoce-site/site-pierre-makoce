@@ -1,51 +1,80 @@
 {% set nombreArchives = 0 %}
 
 {% for archive in collections.archives %}
-
   {% if archive.data.categorie == categorieRecherchee %}
 
     {% if nombreArchives == 0 %}
-      <ul class="archive-documents">
+      <div class="archive-documents-grid">
     {% endif %}
 
-    <li>
-      <a href="{{ archive.url }}">
-        {{ archive.data.title }}
-      </a>
+    <article class="archive-document-card">
+      <div class="archive-document-content">
 
-      {% if archive.data.resume %}
-        <p>{{ archive.data.resume }}</p>
-      {% endif %}
-    </li>
+        <h4>{{ archive.data.title }}</h4>
+
+        {% if archive.data.resume %}
+          <p>{{ archive.data.resume }}</p>
+        {% endif %}
+
+        <a href="{{ archive.url }}" class="archive-document-link">
+          Découvrir le document →
+        </a>
+
+      </div>
+    </article>
 
     {% set nombreArchives = nombreArchives + 1 %}
-
   {% endif %}
-
 {% endfor %}
 
 {% for document in collections.mediatheque %}
-
   {% if document.data.categorie == categorieRecherchee %}
 
     {% if nombreArchives == 0 %}
-      <ul class="archive-documents">
+      <div class="archive-documents-grid">
     {% endif %}
 
-    <li>
-      <a href="{{ document.url }}">
-        {{ document.data.title }}
-      </a>
-    </li>
+    <article class="archive-document-card">
+
+      {% if document.data.image %}
+        <a href="{{ document.url }}" class="archive-document-image">
+          <img
+            src="{{ document.data.image }}"
+            alt="{{ document.data.title }}"
+            loading="lazy">
+        </a>
+      {% endif %}
+
+      <div class="archive-document-content">
+
+        <h4>{{ document.data.title }}</h4>
+
+        {% if document.data.context %}
+          <p class="archive-document-context">
+            {{ document.data.context }}
+          </p>
+        {% endif %}
+
+        {% if document.data.romans_associes %}
+          <p class="archive-document-roman">
+            Roman associé :
+            {{ document.data.romans_associes | join(", ") }}
+          </p>
+        {% endif %}
+
+        <a href="{{ document.url }}" class="archive-document-link">
+          Découvrir le document →
+        </a>
+
+      </div>
+    </article>
 
     {% set nombreArchives = nombreArchives + 1 %}
-
   {% endif %}
-
 {% endfor %}
 
 {% if nombreArchives > 0 %}
-  </ul>
+  </div>
 {% else %}
   <div class="empty-state">
     Les premières archives de cette catégorie seront bientôt disponibles.

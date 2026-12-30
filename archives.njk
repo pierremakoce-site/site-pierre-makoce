@@ -58,6 +58,90 @@ permalink: /archives.html
   }
 }
 @media(max-width:540px){.archive-grid{grid-template-columns:1fr}.archive-hero{padding:48px 6% 55px}.archive-main{padding:45px 6% 70px}.archive-card{min-height:0}}
+
+/* CARTES DOCUMENTAIRES DE LA MEDIATHEQUE */
+
+.archive-documents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.archive-document-card {
+  background: #fffdf8;
+  border: 1px solid #d7c7ac;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.archive-document-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(50, 37, 24, 0.12);
+}
+
+.archive-document-image {
+  display: block;
+  height: 210px;
+  background: #eae2d5;
+  overflow: hidden;
+}
+
+.archive-document-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.archive-document-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.archive-document-content h4 {
+  font-size: 1.35rem;
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 0 0 15px;
+}
+
+.archive-document-context,
+.archive-document-roman {
+  font: 14px/1.7 system-ui, sans-serif;
+  color: #61594f;
+}
+
+.archive-document-link {
+  margin-top: auto;
+  padding-top: 20px;
+  align-self: flex-start;
+  color: #805c2e;
+  text-decoration: none;
+  border-bottom: 1px solid #b89a67;
+  font: 600 13px system-ui, sans-serif;
+}
+
+.archive-document-link:hover {
+  color: #38291c;
+}
+
+@media (max-width: 900px) {
+  .archive-documents-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .archive-documents-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 </style>
 </head>
 <body>
