@@ -232,9 +232,24 @@ permalink: /archives.html
             <p>{{ roman.data.status }}</p>
           {% endif %}
 
-          <a href="{{ roman.url }}" class="archive-document-link">
-            Découvrir le roman →
-          </a>
+          {% if roman.data.title == "Loup Rouge" %}
+  {% set lienRoman = "/romans/loup-rouge/" %}
+{% elif roman.data.title == "Sous le regard des aigles" %}
+  {% set lienRoman = "/aigles.html" %}
+{% elif roman.data.title == "Eclats de vie Tome I" %}
+  {% set lienRoman = "/eclats-vie-1.html" %}
+{% elif roman.data.title == "Eclats de vie Tome II" %}
+  {% set lienRoman = "/eclats-vie-2.html" %}
+{% elif roman.data.title == "L'Écho des origines" %}
+  {% set lienRoman = "/echo-origines.html" %}
+{% else %}
+  {% set lienRoman = roman.url %}
+{% endif %}
+
+<a href="{{ lienRoman }}" class="archive-document-link">
+  Découvrir le roman →
+</a>
+
 
         </div>
       </article>
