@@ -1,6 +1,13 @@
 ---
 title: Affiche de l'exécution de deux jeunes résistants français.
+categorie: Photographies d'époque
+romans_associes:
+  - Sous le regard des aigles
 image: /assets/uploads/20261223_163002.jpg
+sources: "Cette affiche provient du coffret de l’encyclopédie « La Résistance »,
+  publiée aux Éditions des Mille et Une Nuits, qui rassemble des documents
+  d’époque : tracts, affiches, imprimés et journaux diffusés pendant la Seconde
+  Guerre mondiale."
 ---
 Il s'agit d'un avis officiel bilingue, allemand et français, publié par les autorités militaires allemandes d'occupation.
 
