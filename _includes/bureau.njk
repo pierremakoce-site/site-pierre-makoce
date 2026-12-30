@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | Le bureau de l'auteur</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .bureau-page {
+      background: #f5f1ea;
+      color: #28231f;
+      min-height: 100vh;
+    }
+
+    .bureau-article {
+      max-width: 850px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .bureau-kicker {
+      color: #8a672e;
+      font: 600 12px system-ui, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .bureau-article h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: normal;
+      line-height: 1.2;
+      margin: 20px 0;
+    }
+
+    .bureau-date {
+      color: #8a672e;
+      font: 14px system-ui, sans-serif;
+      margin-bottom: 45px;
+    }
+
+    .bureau-texte {
+      font-size: 1.1rem;
+      line-height: 1.95;
+    }
+
+    .bureau-texte p {
+      margin-bottom: 1.5em;
+    }
+
+    .bureau-retour {
+      display: inline-block;
+      margin-top: 50px;
+      color: #805c2e;
+      text-decoration: none;
+      border-bottom: 1px solid #b89a67;
+      padding-bottom: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="/" class="brand">Pierre <em>Makoce</em></a>
+    <nav>
+      <a href="/#auteur">L'auteur</a>
+      <a href="/#livres">Les romans</a>
+      <a href="/archives.html">Archives</a>
+      <a href="/#bureau">Le bureau</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="bureau-page">
+    <article class="bureau-article">
+
+      <p class="bureau-kicker">Carnet de l'auteur</p>
+
+      <h1>{{ title }}</h1>
+
+      {% if date %}
+        <p class="bureau-date">{{ date | dateFr }}</p>
+      {% endif %}
+
+      <div class="bureau-texte">
+        {{ content | safe }}
+      </div>
+
+      <a href="/archives.html#bureau" class="bureau-retour">
+        ← Retour au bureau de l'auteur
+      </a>
+
+    </article>
+  </main>
+
+  <footer>
+    <a href="/" class="brand">Pierre <em>Makoce</em></a>
+    <span>© Pierre Makoce</span>
+  </footer>
+
+</body>
+</html>
