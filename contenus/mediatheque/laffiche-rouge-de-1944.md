@@ -1,6 +1,6 @@
 ---
 title: L'Affiche rouge de 1944.
-categorie: Photographies d'époque
+categorie: Documents historiques
 romans_associes:
   - Sous le regard des aigles
 image: /assets/uploads/20261223_163256.jpg
